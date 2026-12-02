@@ -16,6 +16,7 @@ import {
 } from '../../components/ui'
 import { useToast } from '../../hooks/useToast'
 import { badgeSamples, brandColors, categoryOptions, semanticColors } from '../../data/kitData'
+import ResetDemoDataControl from '../system/ResetDemoDataControl'
 import { useKitForm } from './useKitForm'
 
 function Section({ title, description, children }) {
@@ -304,6 +305,18 @@ export default function UiKitPage() {
             </ScrollReveal>
           ))}
         </div>
+      </Section>
+
+      <Section
+        title="Data Demo Lokal"
+        description="Utilitas untuk mengembalikan stok produk, transaksi Kasir, dan catatan Barang Masuk ke kondisi awal."
+      >
+        <Card padding="p-5" className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+          <p className="text-sm text-ink-secondary">
+            Gunakan tombol ini jika ingin mengulang demo Kasir dan Barang Masuk dari stok awal.
+          </p>
+          <ResetDemoDataControl />
+        </Card>
       </Section>
 
       <Modal
