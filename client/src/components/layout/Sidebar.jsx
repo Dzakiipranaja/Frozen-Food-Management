@@ -4,7 +4,7 @@ import { Badge } from '../ui'
 import { getGroupedMenuByRole, getRouteMeta, ROLES } from '../../routes/menuConfig'
 import { cn } from '../../utils/cn'
 
-export default function Sidebar({ user }) {
+export default function Sidebar({ user, alertCount = 0 }) {
   const { pathname } = useLocation()
   const groups = getGroupedMenuByRole(user.role)
   const routeMeta = getRouteMeta(pathname)
@@ -36,6 +36,7 @@ export default function Sidebar({ user }) {
               <ul className="flex flex-col gap-1">
                 {group.items.map((item) => {
                   const Icon = item.icon
+                  const badgeValue = item.path === '/peringatan' ? alertCount : item.badgeCount
                   return (
                     <li key={item.path}>
                       <NavLink
@@ -51,7 +52,7 @@ export default function Sidebar({ user }) {
                       >
                         <Icon size={18} aria-hidden="true" className="shrink-0" />
                         <span className="flex-1 truncate">{item.label}</span>
-                        {item.badgeCount > 0 && <Badge tone="brand">{item.badgeCount}</Badge>}
+                        {badgeValue > 0 && <Badge tone="brand">{badgeValue}</Badge>}
                       </NavLink>
                     </li>
                   )

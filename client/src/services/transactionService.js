@@ -7,8 +7,52 @@ import { getStoredProducts, resetProducts, saveStoredProducts } from './productS
 
 const TRANSACTIONS_STORAGE_KEY = 'sindoe_135_transactions_v1'
 const STOCK_IN_STORAGE_KEY = 'sindoe_135_stock_in_v1'
+const ADJUSTMENTS_STORAGE_KEY = 'sindoe_135_adjustments_v1'
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+// Kurangi batch secara FEFO (kedaluwarsa terdekat keluar lebih dulu).
+function deductBatchesFEFO(batches = [], amount = 0) {
+  let remaining = amount
+  const sorted = batches
+    .filter((b) => Number(b.qty) > 0)
+    .map((b) => ({ ...b }))
+    .sort((a, b) => a.expiryDate.localeCompare(b.expiryDate))
+
+  const next = []
+  for (const batch of sorted) {
+    if (remaining <= 0) {
+      next.push(batch)
+      continue
+    }
+    if (batch.qty <= remaining) {
+      remaining -= batch.qty
+    } else {
+      next.push({ ...batch, qty: batch.qty - remaining })
+      remaining = 0
+    }
+  }
+  return next
+}
+
+// Tambahkan batch baru (gabung jika tanggal kedaluwarsa sama).
+function appendBatches(batches = [], incomingList = []) {
+  const next = batches.filter((b) => Number(b.qty) > 0).map((b) => ({ ...b }))
+  for (const inc of incomingList) {
+    const existing = next.find((b) => b.expiryDate === inc.expiryDate)
+    if (existing) {
+      existing.qty += inc.qty
+    } else {
+      next.push({
+        id: `b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        qty: inc.qty,
+        expiryDate: inc.expiryDate,
+      })
+    }
+  }
+  next.sort((a, b) => a.expiryDate.localeCompare(b.expiryDate))
+  return next
+}
 
 function readStoredList(key, createSeed) {
   try {
@@ -108,6 +152,7 @@ export async function createSaleTransaction({ items, paymentMethod, staff }) {
     return {
       ...product,
       stock: Math.max(0, product.stock - deducted),
+      batches: deductBatchesFEFO(product.batches, deducted),
     }
   })
 
@@ -193,8 +238,12 @@ export async function createStockIn({ entryDate, invoiceNumber = '', items, note
   }
 
   const addedByProduct = new Map()
+  const batchesByProduct = new Map()
   for (const item of validatedItems) {
     addedByProduct.set(item.productId, (addedByProduct.get(item.productId) ?? 0) + item.qty)
+    const list = batchesByProduct.get(item.productId) ?? []
+    list.push({ qty: item.qty, expiryDate: item.expiryDate })
+    batchesByProduct.set(item.productId, list)
   }
 
   const updatedProducts = products.map((product) => {
@@ -203,6 +252,7 @@ export async function createStockIn({ entryDate, invoiceNumber = '', items, note
     return {
       ...product,
       stock: product.stock + added,
+      batches: appendBatches(product.batches, batchesByProduct.get(product.id) ?? []),
     }
   })
 
@@ -249,6 +299,95 @@ export async function createStockIn({ entryDate, invoiceNumber = '', items, note
   }
 }
 
+// Mock POST /api/v1/stock-adjustments
+// Menyesuaikan stok di sistem agar sesuai isi freezer (atau membuang batch kedaluwarsa).
+export async function adjustProductStock({
+  productId,
+  actualStock,
+  reason = 'Selisih hitung fisik',
+  note = '',
+  staff,
+  discardBatchId = null,
+}) {
+  await delay(300)
+
+  const products = getStoredProducts()
+  const target = products.find((p) => p.id === productId)
+  if (!target) {
+    throw new Error('Produk tidak ditemukan.')
+  }
+
+  let nextStock = Number(actualStock)
+  let nextBatches = Array.isArray(target.batches) ? target.batches.map((b) => ({ ...b })) : []
+
+  if (discardBatchId) {
+    const targetBatch = nextBatches.find((b) => b.id === discardBatchId)
+    if (!targetBatch) {
+      throw new Error('Batch yang dipilih sudah tidak tersedia.')
+    }
+    nextStock = Math.max(0, target.stock - targetBatch.qty)
+    nextBatches = nextBatches.filter((b) => b.id !== discardBatchId)
+  } else {
+    if (!Number.isInteger(nextStock) || nextStock < 0) {
+      throw new Error('Stok di freezer harus berupa bilangan bulat 0 atau lebih.')
+    }
+    const delta = nextStock - target.stock
+    if (delta === 0) {
+      throw new Error('Stok di freezer sama dengan stok di sistem.')
+    }
+    if (delta < 0) {
+      nextBatches = deductBatchesFEFO(nextBatches, Math.abs(delta))
+    } else {
+      // Jika penyesuaian menambah stok, tambahkan ke batch terbaru atau buat batch estimasi +60 hari
+      if (nextBatches.length > 0) {
+        nextBatches.sort((a, b) => a.expiryDate.localeCompare(b.expiryDate))
+        nextBatches[nextBatches.length - 1].qty += delta
+      } else {
+        const d = new Date()
+        d.setDate(d.getDate() + 60)
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+        nextBatches = [{ id: `b-adj-${Date.now()}`, qty: delta, expiryDate: iso }]
+      }
+    }
+  }
+
+  const delta = nextStock - target.stock
+  const updatedProducts = products.map((product) =>
+    product.id === productId
+      ? { ...product, stock: nextStock, batches: nextBatches }
+      : product,
+  )
+
+  const record = {
+    id: `adj-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    createdAt: new Date().toISOString(),
+    productId: target.id,
+    productName: target.name,
+    previousStock: target.stock,
+    newStock: nextStock,
+    delta,
+    reason,
+    note: note.trim(),
+    staff: staff
+      ? { id: staff.id, name: staff.name, roleLabel: staff.roleLabel, shift: staff.shift }
+      : { id: 'unknown', name: 'Pemilik', roleLabel: 'Pemilik', shift: 'Shift Pagi' },
+  }
+
+  saveStoredProducts(updatedProducts)
+  try {
+    const existing = JSON.parse(localStorage.getItem(ADJUSTMENTS_STORAGE_KEY) || '[]')
+    const list = Array.isArray(existing) ? [record, ...existing] : [record]
+    localStorage.setItem(ADJUSTMENTS_STORAGE_KEY, JSON.stringify(list))
+  } catch {
+    // Abaikan jika storage penuh
+  }
+
+  return {
+    adjustment: record,
+    products: updatedProducts,
+  }
+}
+
 // Reset seluruh data demo (produk, transaksi, dan barang masuk) ke kondisi awal.
 export async function resetAllDemoData() {
   const products = await resetProducts()
@@ -257,6 +396,7 @@ export async function resetAllDemoData() {
 
   localStorage.setItem(TRANSACTIONS_STORAGE_KEY, JSON.stringify(transactions))
   localStorage.setItem(STOCK_IN_STORAGE_KEY, JSON.stringify(stockIns))
+  localStorage.removeItem(ADJUSTMENTS_STORAGE_KEY)
 
   return { products, transactions, stockIns }
 }

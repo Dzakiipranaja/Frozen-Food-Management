@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { StoreContext } from './StoreContext'
 import { getStoredProducts } from '../services/productService'
 import {
+  adjustProductStock,
   createSaleTransaction,
   createStockIn,
   getStoredStockIns,
@@ -9,6 +10,7 @@ import {
   resetAllDemoData,
 } from '../services/transactionService'
 import { isSameLocalDay } from '../utils/format'
+import { computeInventoryAlerts } from '../utils/inventory'
 
 export function StoreProvider({ children }) {
   const [products, setProducts] = useState(() => getStoredProducts())
@@ -29,6 +31,12 @@ export function StoreProvider({ children }) {
     return result.entries
   }, [])
 
+  const adjustStock = useCallback(async (payload) => {
+    const result = await adjustProductStock(payload)
+    setProducts(result.products)
+    return result.adjustment
+  }, [])
+
   const resetDemoData = useCallback(async () => {
     const result = await resetAllDemoData()
     setProducts(result.products)
@@ -47,6 +55,8 @@ export function StoreProvider({ children }) {
     [stockIns],
   )
 
+  const alerts = useMemo(() => computeInventoryAlerts(products), [products])
+
   const value = useMemo(
     () => ({
       products,
@@ -54,8 +64,10 @@ export function StoreProvider({ children }) {
       stockIns,
       todayTransactions,
       todayStockIns,
+      alerts,
       recordSale,
       recordStockIn,
+      adjustStock,
       resetDemoData,
     }),
     [
@@ -64,8 +76,10 @@ export function StoreProvider({ children }) {
       stockIns,
       todayTransactions,
       todayStockIns,
+      alerts,
       recordSale,
       recordStockIn,
+      adjustStock,
       resetDemoData,
     ],
   )

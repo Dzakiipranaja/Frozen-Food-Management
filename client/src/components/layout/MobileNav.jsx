@@ -5,7 +5,14 @@ import { Badge, Button, Modal } from '../ui'
 import { getGroupedMenuByRole, getMobilePrimaryItems, ROLES } from '../../routes/menuConfig'
 import { cn } from '../../utils/cn'
 
-export default function MobileNav({ user, drawerOpen, onOpenDrawer, onCloseDrawer, onLogout }) {
+export default function MobileNav({
+  user,
+  alertCount = 0,
+  drawerOpen,
+  onOpenDrawer,
+  onCloseDrawer,
+  onLogout,
+}) {
   const primaryItems = getMobilePrimaryItems(user.role)
   const groups = getGroupedMenuByRole(user.role)
   const showMoreButton = user.role === ROLES.PEMILIK
@@ -24,6 +31,7 @@ export default function MobileNav({ user, drawerOpen, onOpenDrawer, onCloseDrawe
         >
           {primaryItems.map((item) => {
             const Icon = item.icon
+            const badgeValue = item.path === '/peringatan' ? alertCount : item.badgeCount
             return (
               <li key={item.path} className="min-w-0">
                 <NavLink
@@ -45,9 +53,9 @@ export default function MobileNav({ user, drawerOpen, onOpenDrawer, onCloseDrawe
                       )}
                       <span className="relative">
                         <Icon size={20} aria-hidden="true" />
-                        {item.badgeCount > 0 && (
+                        {badgeValue > 0 && (
                           <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold text-white">
-                            {item.badgeCount}
+                            {badgeValue}
                           </span>
                         )}
                       </span>
@@ -112,6 +120,7 @@ export default function MobileNav({ user, drawerOpen, onOpenDrawer, onCloseDrawe
               <ul className="flex flex-col gap-1">
                 {group.items.map((item) => {
                   const Icon = item.icon
+                  const badgeValue = item.path === '/peringatan' ? alertCount : item.badgeCount
                   return (
                     <li key={item.path}>
                       <NavLink
@@ -128,7 +137,7 @@ export default function MobileNav({ user, drawerOpen, onOpenDrawer, onCloseDrawe
                       >
                         <Icon size={18} aria-hidden="true" className="shrink-0" />
                         <span className="flex-1 truncate">{item.label}</span>
-                        {item.badgeCount > 0 && <Badge tone="brand">{item.badgeCount}</Badge>}
+                        {badgeValue > 0 && <Badge tone="brand">{badgeValue}</Badge>}
                       </NavLink>
                     </li>
                   )

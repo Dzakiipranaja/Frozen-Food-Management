@@ -4,6 +4,9 @@ import LoginPage from '../features/auth/LoginPage'
 import BarangMasukPage from '../features/barang-masuk/BarangMasukPage'
 import KasirPage from '../features/kasir/KasirPage'
 import LandingPage from '../features/landing/LandingPage'
+import PanduanPage from '../features/panduan/PanduanPage'
+import PeringatanPage from '../features/peringatan/PeringatanPage'
+import StokPage from '../features/stok/StokPage'
 import AccessDeniedPage from '../features/system/AccessDeniedPage'
 import FeaturePlaceholderPage from '../features/system/FeaturePlaceholderPage'
 import NotFoundPage from '../features/system/NotFoundPage'
@@ -16,6 +19,9 @@ import RoleRoute from './RoleRoute'
 const IMPLEMENTED_PAGES = {
   '/kasir': KasirPage,
   '/barang-masuk': BarangMasukPage,
+  '/stok': StokPage,
+  '/peringatan': PeringatanPage,
+  '/panduan': PanduanPage,
 }
 
 export default function AppRoutes() {

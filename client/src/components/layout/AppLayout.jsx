@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
+import { useStore } from '../../hooks/useStore'
 import { useToast } from '../../hooks/useToast'
 import { getRouteMeta } from '../../routes/menuConfig'
 import MobileNav from './MobileNav'
@@ -9,6 +10,7 @@ import Topbar from './Topbar'
 
 export default function AppLayout() {
   const { user, logout } = useAuth()
+  const { alerts } = useStore()
   const toast = useToast()
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -16,6 +18,7 @@ export default function AppLayout() {
 
   const routeMeta = getRouteMeta(pathname)
   const pageTitle = routeMeta?.label ?? 'Sindoe 135 Stok'
+  const alertCount = alerts.totalCount
 
   const handleLogout = () => {
     logout()
@@ -25,12 +28,13 @@ export default function AppLayout() {
 
   return (
     <div className="flex min-h-svh bg-canvas">
-      <Sidebar user={user} />
+      <Sidebar user={user} alertCount={alertCount} />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar
           title={pageTitle}
           user={user}
+          alertCount={alertCount}
           onOpenMobileMenu={() => setDrawerOpen(true)}
           onLogout={handleLogout}
         />
@@ -44,6 +48,7 @@ export default function AppLayout() {
 
       <MobileNav
         user={user}
+        alertCount={alertCount}
         drawerOpen={drawerOpen}
         onOpenDrawer={() => setDrawerOpen(true)}
         onCloseDrawer={() => setDrawerOpen(false)}

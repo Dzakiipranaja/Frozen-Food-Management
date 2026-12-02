@@ -1,6 +1,17 @@
 // DUMMY, ganti dengan data asli toko
 // Katalog awal 16 produk realistis Sindoe 135 (frozen food, snack, minuman, paket).
 // Sebagian stok aman, sebagian menipis (<= minStock), dan 1 produk stok 0 untuk uji kondisi habis.
+// Field `movement` (Fast/Slow) = DUMMY slot Data Science.
+// Field `batches` = DUMMY batch awal kedaluwarsa agar halaman Stok & Peringatan langsung bisa diuji.
+
+function offsetISODate(daysFromToday) {
+  const d = new Date()
+  d.setDate(d.getDate() + daysFromToday)
+  const year = d.getFullYear()
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
 
 export const PRODUCT_CATEGORIES = [
   'Semua',
@@ -26,6 +37,8 @@ export const INITIAL_PRODUCTS = [
     price: 38000,
     stock: 24,
     minStock: 10,
+    movement: 'Fast',
+    batches: [{ id: 'b-01-1', qty: 24, expiryDate: offsetISODate(45) }],
   },
   {
     id: 'prd-02',
@@ -35,6 +48,8 @@ export const INITIAL_PRODUCTS = [
     price: 32000,
     stock: 6,
     minStock: 10,
+    movement: 'Fast',
+    batches: [{ id: 'b-02-1', qty: 6, expiryDate: offsetISODate(55) }],
   },
   {
     id: 'prd-03',
@@ -44,6 +59,8 @@ export const INITIAL_PRODUCTS = [
     price: 45000,
     stock: 18,
     minStock: 8,
+    movement: 'Fast',
+    batches: [{ id: 'b-03-1', qty: 18, expiryDate: offsetISODate(12) }],
   },
   {
     id: 'prd-04',
@@ -53,6 +70,11 @@ export const INITIAL_PRODUCTS = [
     price: 28000,
     stock: 30,
     minStock: 10,
+    movement: 'Slow',
+    batches: [
+      { id: 'b-04-1', qty: 2, expiryDate: offsetISODate(-2) },
+      { id: 'b-04-2', qty: 28, expiryDate: offsetISODate(7) },
+    ],
   },
   {
     id: 'prd-05',
@@ -62,6 +84,8 @@ export const INITIAL_PRODUCTS = [
     price: 36000,
     stock: 3,
     minStock: 8,
+    movement: 'Fast',
+    batches: [{ id: 'b-05-1', qty: 3, expiryDate: offsetISODate(80) }],
   },
   {
     id: 'prd-06',
@@ -71,6 +95,8 @@ export const INITIAL_PRODUCTS = [
     price: 42000,
     stock: 14,
     minStock: 8,
+    movement: 'Fast',
+    batches: [{ id: 'b-06-1', qty: 14, expiryDate: offsetISODate(100) }],
   },
   {
     id: 'prd-07',
@@ -80,6 +106,8 @@ export const INITIAL_PRODUCTS = [
     price: 30000,
     stock: 22,
     minStock: 8,
+    movement: 'Slow',
+    batches: [{ id: 'b-07-1', qty: 22, expiryDate: offsetISODate(5) }],
   },
   {
     id: 'prd-08',
@@ -89,6 +117,8 @@ export const INITIAL_PRODUCTS = [
     price: 25000,
     stock: 0,
     minStock: 10,
+    movement: 'Fast',
+    batches: [],
   },
   {
     id: 'prd-09',
@@ -98,6 +128,8 @@ export const INITIAL_PRODUCTS = [
     price: 85000,
     stock: 9,
     minStock: 5,
+    movement: 'Slow',
+    batches: [{ id: 'b-09-1', qty: 9, expiryDate: offsetISODate(65) }],
   },
   {
     id: 'prd-10',
@@ -107,6 +139,8 @@ export const INITIAL_PRODUCTS = [
     price: 7000,
     stock: 36,
     minStock: 12,
+    movement: 'Fast',
+    batches: [{ id: 'b-10-1', qty: 36, expiryDate: offsetISODate(58) }],
   },
   {
     id: 'prd-11',
@@ -116,6 +150,8 @@ export const INITIAL_PRODUCTS = [
     price: 41000,
     stock: 16,
     minStock: 8,
+    movement: 'Fast',
+    batches: [{ id: 'b-11-1', qty: 16, expiryDate: offsetISODate(90) }],
   },
   {
     id: 'prd-12',
@@ -125,6 +161,8 @@ export const INITIAL_PRODUCTS = [
     price: 29000,
     stock: 19,
     minStock: 8,
+    movement: 'Fast',
+    batches: [{ id: 'b-12-1', qty: 19, expiryDate: offsetISODate(75) }],
   },
   {
     id: 'prd-13',
@@ -134,6 +172,8 @@ export const INITIAL_PRODUCTS = [
     price: 34000,
     stock: 5,
     minStock: 8,
+    movement: 'Fast',
+    batches: [{ id: 'b-13-1', qty: 5, expiryDate: offsetISODate(62) }],
   },
   {
     id: 'prd-14',
@@ -143,6 +183,8 @@ export const INITIAL_PRODUCTS = [
     price: 24000,
     stock: 15,
     minStock: 8,
+    movement: 'Slow',
+    batches: [{ id: 'b-14-1', qty: 15, expiryDate: offsetISODate(50) }],
   },
   {
     id: 'prd-15',
@@ -152,6 +194,8 @@ export const INITIAL_PRODUCTS = [
     price: 27000,
     stock: 4,
     minStock: 8,
+    movement: 'Fast',
+    batches: [{ id: 'b-15-1', qty: 4, expiryDate: offsetISODate(40) }],
   },
   {
     id: 'prd-16',
@@ -161,6 +205,8 @@ export const INITIAL_PRODUCTS = [
     price: 12000,
     stock: 20,
     minStock: 10,
+    movement: 'Slow',
+    batches: [{ id: 'b-16-1', qty: 20, expiryDate: offsetISODate(35) }],
   },
 ]
 
