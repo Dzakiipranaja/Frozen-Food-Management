@@ -146,7 +146,7 @@ Landing Page (/)
 | | `--color-danger-bg` | `#FEE2E2` | Background badge habis/kedaluwarsa & alert error |
 
 ### 6.2 Tipografi
-- **Font Family Utama:** `'Plus Jakarta Sans', system-ui, -apple-system, sans-serif` (dimuat via Google Fonts di `client/index.html`, weight `400, 500, 600, 700`).
+- **Font Family Utama:** `'Plus Jakarta Sans', system-ui, -apple-system, sans-serif` (dimuat lewat paket `@fontsource/plus-jakarta-sans` self-hosted, weight `400, 500, 600, 700`).
 - **Skala Tipografi Figma:**
   - `Display / Hero`: `44px / 52px` (`-0.5px`), Bold `700` (responsif mengecil di mobile, mis. `32px`)
   - `H1 Section`: `32px / 40px` (`-0.25px`), Bold `700`

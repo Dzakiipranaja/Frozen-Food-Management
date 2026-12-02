@@ -5,6 +5,7 @@ import { fieldControl } from '../../utils/fieldStyles'
 export default function Input({
   label,
   error,
+  invalid = false,
   hint,
   required = false,
   id,
@@ -14,6 +15,7 @@ export default function Input({
 }) {
   const autoId = useId()
   const inputId = id ?? autoId
+  const isInvalid = Boolean(error) || invalid
   const describedBy = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined
 
   return (
@@ -27,13 +29,13 @@ export default function Input({
       <div className="relative">
         <input
           id={inputId}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={isInvalid || undefined}
           aria-describedby={describedBy}
           required={required}
           className={cn(
             fieldControl,
             'h-12',
-            error ? 'border-danger focus-visible:ring-danger/30 focus-visible:border-danger' : 'border-line',
+            isInvalid ? 'border-danger focus-visible:ring-danger/30 focus-visible:border-danger' : 'border-line',
             rightSlot && 'pr-12',
           )}
           {...rest}

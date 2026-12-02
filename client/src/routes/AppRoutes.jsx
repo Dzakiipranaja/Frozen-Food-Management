@@ -1,12 +1,49 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
+import AppLayout from '../components/layout/AppLayout'
+import LoginPage from '../features/auth/LoginPage'
+import LandingPage from '../features/landing/LandingPage'
+import AccessDeniedPage from '../features/system/AccessDeniedPage'
+import FeaturePlaceholderPage from '../features/system/FeaturePlaceholderPage'
+import NotFoundPage from '../features/system/NotFoundPage'
 import UiKitPage from '../features/ui-kit/UiKitPage'
+import GuestRoute from './GuestRoute'
+import { MENU_ITEMS } from './menuConfig'
+import ProtectedRoute from './ProtectedRoute'
+import RoleRoute from './RoleRoute'
 
-// Rute fitur ditambahkan bertahap. Sementara hanya /kit.
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/kit" element={<UiKitPage />} />
-      <Route path="*" element={<Navigate to="/kit" replace />} />
+      <Route path="/" element={<LandingPage />} />
+      <Route
+        path="/login"
+        element={
+          <GuestRoute>
+            <LoginPage />
+          </GuestRoute>
+        }
+      />
+
+      {import.meta.env.DEV && <Route path="/kit" element={<UiKitPage />} />}
+
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          {MENU_ITEMS.map((item) => (
+            <Route
+              key={item.path}
+              path={item.path}
+              element={
+                <RoleRoute allowedRoles={item.roles}>
+                  <FeaturePlaceholderPage item={item} />
+                </RoleRoute>
+              }
+            />
+          ))}
+          <Route path="/akses-ditolak" element={<AccessDeniedPage />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
 }
