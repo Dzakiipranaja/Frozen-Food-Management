@@ -1,0 +1,163 @@
+import { useState } from 'react'
+import { ShoppingCart } from 'lucide-react'
+import { Button, Modal } from '../../components/ui'
+import { cn } from '../../utils/cn'
+import { formatRupiah } from '../../utils/format'
+import CartPanel from './CartPanel'
+import ProductCatalog from './ProductCatalog'
+import TodayHistoryTab from './TodayHistoryTab'
+import { useKasir } from './useKasir'
+
+const TABS = [
+  { id: 'transaksi', label: 'Transaksi Baru' },
+  { id: 'riwayat', label: 'Riwayat Hari Ini' },
+]
+
+export default function KasirPage() {
+  const kasir = useKasir()
+  const [mobileCartOpen, setMobileCartOpen] = useState(false)
+
+  const handleSubmitAndCloseMobile = async () => {
+    const ok = await kasir.submitTransaction()
+    if (ok) {
+      setMobileCartOpen(false)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div
+        role="tablist"
+        aria-label="Bagian halaman Kasir"
+        className="flex gap-6 border-b border-line"
+      >
+        {TABS.map((tab) => {
+          const isActive = kasir.activeTab === tab.id
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              aria-selected={isActive}
+              aria-controls={`panel-${tab.id}`}
+              onClick={() => kasir.setActiveTab(tab.id)}
+              className={cn(
+                'relative -mb-px pb-3 text-sm font-semibold transition duration-150',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2',
+                isActive
+                  ? 'border-b-2 border-brand text-brand'
+                  : 'text-ink-muted hover:text-ink',
+              )}
+            >
+              {tab.label}
+              {tab.id === 'riwayat' && kasir.todayTransactions.length > 0 && (
+                <span className="ml-2 rounded-full bg-surface-subtle px-2 py-0.5 text-xs font-semibold text-ink-secondary">
+                  {kasir.todayTransactions.length}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
+
+      {kasir.activeTab === 'transaksi' ? (
+        <div
+          id="panel-transaksi"
+          role="tabpanel"
+          aria-labelledby="tab-transaksi"
+          className="grid grid-cols-1 items-start gap-6 pb-20 lg:grid-cols-[minmax(0,1fr)_360px] lg:pb-0 xl:grid-cols-[minmax(0,1fr)_380px]"
+        >
+          <ProductCatalog
+            products={kasir.filteredProducts}
+            searchQuery={kasir.searchQuery}
+            onSearchChange={kasir.setSearchQuery}
+            selectedCategory={kasir.selectedCategory}
+            onCategoryChange={kasir.setSelectedCategory}
+            cartQtyByProduct={kasir.cartQtyByProduct}
+            onAddToCart={kasir.addToCart}
+          />
+
+          <div className="hidden lg:block">
+            <CartPanel
+              items={kasir.cartItems}
+              totalAmount={kasir.totalAmount}
+              paymentMethod={kasir.paymentMethod}
+              onPaymentMethodChange={kasir.setPaymentMethod}
+              canSubmit={kasir.canSubmit}
+              isSubmitting={kasir.isSubmitting}
+              submitError={kasir.submitError}
+              onIncrement={kasir.incrementItem}
+              onDecrement={kasir.decrementItem}
+              onQtyChange={kasir.setItemQty}
+              onRemove={kasir.removeItem}
+              onClear={kasir.clearCart}
+              onSubmit={kasir.submitTransaction}
+            />
+          </div>
+        </div>
+      ) : (
+        <div
+          id="panel-riwayat"
+          role="tabpanel"
+          aria-labelledby="tab-riwayat"
+        >
+          <TodayHistoryTab
+            transactions={kasir.todayTransactions}
+            totalRevenue={kasir.todayRevenue}
+            user={kasir.user}
+          />
+        </div>
+      )}
+
+      {/* Bilah keranjang mobile (di atas bottom nav) */}
+      {kasir.activeTab === 'transaksi' && (
+        <div className="fixed inset-x-0 bottom-16 z-20 border-t border-line bg-surface px-4 py-3 shadow-md lg:hidden">
+          <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-ink-muted">
+                {kasir.totalItemCount > 0
+                  ? `${kasir.totalItemCount} item di keranjang`
+                  : 'Keranjang kosong'}
+              </p>
+              <p className="truncate text-base font-bold text-ink">
+                {formatRupiah(kasir.totalAmount)}
+              </p>
+            </div>
+            <Button
+              size="sm"
+              leftIcon={ShoppingCart}
+              onClick={() => setMobileCartOpen(true)}
+            >
+              Keranjang{kasir.totalItemCount > 0 ? ` (${kasir.totalItemCount})` : ''}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      <Modal
+        open={mobileCartOpen}
+        onClose={() => setMobileCartOpen(false)}
+        title="Keranjang"
+        variant="drawer"
+      >
+        <CartPanel
+          inDrawer
+          items={kasir.cartItems}
+          totalAmount={kasir.totalAmount}
+          paymentMethod={kasir.paymentMethod}
+          onPaymentMethodChange={kasir.setPaymentMethod}
+          canSubmit={kasir.canSubmit}
+          isSubmitting={kasir.isSubmitting}
+          submitError={kasir.submitError}
+          onIncrement={kasir.incrementItem}
+          onDecrement={kasir.decrementItem}
+          onQtyChange={kasir.setItemQty}
+          onRemove={kasir.removeItem}
+          onClear={kasir.clearCart}
+          onSubmit={handleSubmitAndCloseMobile}
+        />
+      </Modal>
+    </div>
+  )
+}
