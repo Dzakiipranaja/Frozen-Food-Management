@@ -21,7 +21,7 @@ export default function MobileNav({
     <>
       <nav
         aria-label="Navigasi bawah"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface shadow-sm lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-sm lg:hidden"
       >
         <ul
           className={cn(
@@ -130,14 +130,25 @@ export default function MobileNav({
                           cn(
                             'flex min-h-11 items-center gap-3 rounded-control px-3 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
                             isActive
-                              ? 'bg-brand-soft text-brand'
+                              ? 'bg-brand text-white shadow-sm'
                               : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink',
                           )
                         }
                       >
-                        <Icon size={18} aria-hidden="true" className="shrink-0" />
-                        <span className="flex-1 truncate">{item.label}</span>
-                        {badgeValue > 0 && <Badge tone="brand">{badgeValue}</Badge>}
+                        {({ isActive }) => (
+                          <>
+                            <Icon size={18} aria-hidden="true" className="shrink-0" />
+                            <span className="flex-1 truncate">{item.label}</span>
+                            {badgeValue > 0 && (
+                              <Badge
+                                tone="brand"
+                                className={isActive ? 'bg-white text-brand' : ''}
+                              >
+                                {badgeValue}
+                              </Badge>
+                            )}
+                          </>
+                        )}
                       </NavLink>
                     </li>
                   )

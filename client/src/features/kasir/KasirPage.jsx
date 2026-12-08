@@ -25,40 +25,53 @@ export default function KasirPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <div
-        role="tablist"
-        aria-label="Bagian halaman Kasir"
-        className="flex gap-6 border-b border-line"
-      >
-        {TABS.map((tab) => {
-          const isActive = kasir.activeTab === tab.id
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              id={`tab-${tab.id}`}
-              aria-selected={isActive}
-              aria-controls={`panel-${tab.id}`}
-              onClick={() => kasir.setActiveTab(tab.id)}
-              className={cn(
-                'relative -mb-px pb-3 text-sm font-semibold transition duration-150',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2',
-                isActive
-                  ? 'border-b-2 border-brand text-brand'
-                  : 'text-ink-muted hover:text-ink',
-              )}
-            >
-              {tab.label}
-              {tab.id === 'riwayat' && kasir.todayTransactions.length > 0 && (
-                <span className="ml-2 rounded-full bg-surface-subtle px-2 py-0.5 text-xs font-semibold text-ink-secondary">
-                  {kasir.todayTransactions.length}
-                </span>
-              )}
-            </button>
-          )
-        })}
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3 border-b border-line sm:flex-row sm:items-end sm:justify-between">
+        <div
+          role="tablist"
+          aria-label="Bagian halaman Kasir"
+          className="flex gap-6"
+        >
+          {TABS.map((tab) => {
+            const isActive = kasir.activeTab === tab.id
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                id={`tab-${tab.id}`}
+                aria-selected={isActive}
+                aria-controls={`panel-${tab.id}`}
+                onClick={() => kasir.setActiveTab(tab.id)}
+                className={cn(
+                  'relative -mb-px pb-3 text-sm font-semibold transition duration-150',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2',
+                  isActive
+                    ? 'border-b-2 border-brand text-brand'
+                    : 'text-ink-muted hover:text-ink',
+                )}
+              >
+                {tab.label}
+                {tab.id === 'riwayat' && kasir.todayTransactions.length > 0 && (
+                  <span className="ml-2 rounded-full bg-surface-subtle px-2 py-0.5 text-xs font-semibold text-ink-secondary">
+                    {kasir.todayTransactions.length}
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => kasir.setActiveTab('riwayat')}
+          className="mb-2 inline-flex items-center gap-2 self-start rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink-secondary shadow-sm transition hover:border-brand/30 hover:text-ink sm:self-auto"
+        >
+          <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+          <span>Hari ini: {kasir.todayTransactions.length} transaksi</span>
+          <span className="text-line">•</span>
+          <span className="font-bold text-brand">{formatRupiah(kasir.todayRevenue)}</span>
+        </button>
       </div>
 
       {kasir.activeTab === 'transaksi' ? (
@@ -66,7 +79,7 @@ export default function KasirPage() {
           id="panel-transaksi"
           role="tabpanel"
           aria-labelledby="tab-transaksi"
-          className="grid grid-cols-1 items-start gap-6 pb-20 lg:grid-cols-[minmax(0,1fr)_360px] lg:pb-0 xl:grid-cols-[minmax(0,1fr)_380px]"
+          className="grid grid-cols-1 items-start gap-5 pb-20 md:grid-cols-[minmax(0,1fr)_300px] md:pb-0 lg:gap-6 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]"
         >
           <ProductCatalog
             products={kasir.filteredProducts}
@@ -78,7 +91,7 @@ export default function KasirPage() {
             onAddToCart={kasir.addToCart}
           />
 
-          <div className="hidden lg:block">
+          <div className="hidden md:sticky md:top-24 md:block">
             <CartPanel
               items={kasir.cartItems}
               totalAmount={kasir.totalAmount}
@@ -110,9 +123,9 @@ export default function KasirPage() {
         </div>
       )}
 
-      {/* Bilah keranjang mobile (di atas bottom nav) */}
+      {/* Bilah keranjang mobile (di atas bottom nav, khusus ponsel < md; iPad menampilkan panel kanan langsung) */}
       {kasir.activeTab === 'transaksi' && (
-        <div className="fixed inset-x-0 bottom-16 z-20 border-t border-line bg-surface px-4 py-3 shadow-md lg:hidden">
+        <div className="fixed inset-x-0 bottom-16 z-20 border-t border-line bg-surface px-4 py-3 shadow-md md:hidden">
           <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-medium text-ink-muted">
