@@ -59,6 +59,7 @@ export function computeInventoryAlerts(products, referenceDate = new Date()) {
   const expiryAlerts = []
 
   for (const product of products) {
+    if (product.active === false) continue
     const status = getStockStatus(product)
     if (status === 'habis' || status === 'menipis') {
       stockAlerts.push({

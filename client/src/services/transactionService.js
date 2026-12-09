@@ -4,6 +4,8 @@ import {
   PAYMENT_METHODS,
 } from '../data/products'
 import { getStoredProducts, resetProducts, saveStoredProducts } from './productService'
+import { resetDemoAccounts } from './authService'
+import { resetAiHistory } from './insightService'
 
 const TRANSACTIONS_STORAGE_KEY = 'sindoe_135_transactions_v1'
 const STOCK_IN_STORAGE_KEY = 'sindoe_135_stock_in_v1'
@@ -388,11 +390,13 @@ export async function adjustProductStock({
   }
 }
 
-// Reset seluruh data demo (produk, transaksi, dan barang masuk) ke kondisi awal.
+// Reset seluruh data demo (produk, transaksi, barang masuk, dan akun demo) ke kondisi awal.
 export async function resetAllDemoData() {
   const products = await resetProducts()
   const transactions = createInitialTransactions()
   const stockIns = createInitialStockIns()
+  resetDemoAccounts()
+  resetAiHistory()
 
   localStorage.setItem(TRANSACTIONS_STORAGE_KEY, JSON.stringify(transactions))
   localStorage.setItem(STOCK_IN_STORAGE_KEY, JSON.stringify(stockIns))

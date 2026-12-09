@@ -26,6 +26,7 @@ export function useKasir() {
   const filteredProducts = useMemo(() => {
     const keyword = searchQuery.trim().toLowerCase()
     return products.filter((product) => {
+      if (product.active === false) return false
       const matchCategory =
         selectedCategory === 'Semua' || product.category === selectedCategory
       const matchKeyword =

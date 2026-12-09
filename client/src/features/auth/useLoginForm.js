@@ -27,6 +27,13 @@ export function useLoginForm() {
     if (authError) setAuthError('')
   }
 
+  const fillDemoCredentials = (demoUsername, demoPassword) => {
+    setUsername(demoUsername)
+    setPassword(demoPassword)
+    setFieldErrors({})
+    setAuthError('')
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
 
@@ -64,6 +71,7 @@ export function useLoginForm() {
     loading,
     handleUsernameChange,
     handlePasswordChange,
+    fillDemoCredentials,
     handleSubmit,
   }
 }

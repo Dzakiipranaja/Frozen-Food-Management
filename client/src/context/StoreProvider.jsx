@@ -1,6 +1,11 @@
 import { useCallback, useMemo, useState } from 'react'
 import { StoreContext } from './StoreContext'
-import { getStoredProducts } from '../services/productService'
+import {
+  createProduct,
+  getStoredProducts,
+  setProductActive,
+  updateProduct,
+} from '../services/productService'
 import {
   adjustProductStock,
   createSaleTransaction,
@@ -37,6 +42,24 @@ export function StoreProvider({ children }) {
     return result.adjustment
   }, [])
 
+  const addProduct = useCallback(async (payload) => {
+    const result = await createProduct(payload)
+    setProducts(result.products)
+    return result.product
+  }, [])
+
+  const editProduct = useCallback(async (productId, payload) => {
+    const result = await updateProduct(productId, payload)
+    setProducts(result.products)
+    return result.product
+  }, [])
+
+  const toggleProductActive = useCallback(async (productId, active) => {
+    const result = await setProductActive(productId, active)
+    setProducts(result.products)
+    return result.product
+  }, [])
+
   const resetDemoData = useCallback(async () => {
     const result = await resetAllDemoData()
     setProducts(result.products)
@@ -68,6 +91,9 @@ export function StoreProvider({ children }) {
       recordSale,
       recordStockIn,
       adjustStock,
+      addProduct,
+      editProduct,
+      toggleProductActive,
       resetDemoData,
     }),
     [
@@ -80,6 +106,9 @@ export function StoreProvider({ children }) {
       recordSale,
       recordStockIn,
       adjustStock,
+      addProduct,
+      editProduct,
+      toggleProductActive,
       resetDemoData,
     ],
   )

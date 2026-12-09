@@ -53,7 +53,7 @@ export default function ProductCatalog({
       <div
         role="group"
         aria-label="Filter kategori produk"
-        className="flex flex-wrap gap-2"
+        className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
       >
         {PRODUCT_CATEGORIES.map((category) => {
           const isActive = selectedCategory === category
@@ -64,7 +64,7 @@ export default function ProductCatalog({
               aria-pressed={isActive}
               onClick={() => onCategoryChange(category)}
               className={cn(
-                'h-10 rounded-full border px-4 text-sm font-semibold transition duration-150',
+                'h-10 shrink-0 rounded-full border px-4 text-sm font-semibold transition duration-150',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1',
                 isActive
                   ? 'border-brand bg-brand text-white shadow-sm'
