@@ -1,10 +1,10 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAuth } from '../../hooks/useAuth'
 import { useToast } from '../../hooks/useToast'
 import { ROLES } from '../../routes/menuConfig'
 import {
   createAccount,
-  getStoredAccounts,
+  listAccounts,
   resetAccountPassword,
   toggleAccountActive,
   updateAccount,
@@ -23,7 +23,8 @@ export function useKelolaAkun() {
   const { user: currentUser } = useAuth()
   const toast = useToast()
 
-  const [accounts, setAccounts] = useState(() => getStoredAccounts())
+  const [accounts, setAccounts] = useState([])
+  const [loadingAccounts, setLoadingAccounts] = useState(true)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [editingAccount, setEditingAccount] = useState(null)
   const [formValues, setFormValues] = useState(EMPTY_FORM)
@@ -36,6 +37,25 @@ export function useKelolaAkun() {
 
   const [toggleTarget, setToggleTarget] = useState(null) // { account, nextActive }
   const [isToggling, setIsToggling] = useState(false)
+
+  // Muat daftar akun dari API saat halaman dibuka (khusus pemilik).
+  useEffect(() => {
+    let cancelled = false
+    async function load() {
+      try {
+        const data = await listAccounts()
+        if (!cancelled) setAccounts(data)
+      } catch (err) {
+        if (!cancelled) toast.error(err instanceof Error ? err.message : 'Gagal memuat akun.')
+      } finally {
+        if (!cancelled) setLoadingAccounts(false)
+      }
+    }
+    load()
+    return () => {
+      cancelled = true
+    }
+  }, [toast])
 
   const activeOwnerCount = useMemo(
     () => accounts.filter((acc) => acc.role === ROLES.PEMILIK && acc.active !== false).length,
@@ -220,6 +240,7 @@ export function useKelolaAkun() {
   return {
     currentUser,
     accounts,
+    loadingAccounts,
     canDeactivate,
     drawerOpen,
     editingAccount,

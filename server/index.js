@@ -8,6 +8,7 @@ const saleRoutes = require('./routes/sales.routes');
 const stockInRoutes = require('./routes/stockin.routes');
 const stockAdjustmentRoutes = require('./routes/stock.adjustments.routes');
 const adminRoutes = require('./routes/admin.routes');
+const userRoutes = require('./routes/users.routes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -34,6 +35,7 @@ app.use('/api/v1/transactions', saleRoutes);
 app.use('/api/v1/stock-in', stockInRoutes);
 app.use('/api/v1/stock-adjustments', stockAdjustmentRoutes);
 app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/users', userRoutes);
 
 // Handler 404 untuk /api
 app.use('/api', (req, res) => {

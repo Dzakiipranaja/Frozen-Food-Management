@@ -41,15 +41,12 @@ router.post('/reset-demo', requireAuth, requireRole('owner'), async (req, res) =
     await client.query('BEGIN');
 
     // Hapus baris bergantung dulu (urutan sesuai foreign key).
-    await client.query('TRUNCATE TABLE stock_movements CASCADE');
-    await client.query('TRUNCATE TABLE inventory_batches CASCADE');
-    await client.query('TRUNCATE TABLE stock_receipt_items CASCADE');
-    await client.query('TRUNCATE TABLE stock_receipts CASCADE');
-    await client.query('TRUNCATE TABLE sale_items CASCADE');
-    await client.query('TRUNCATE TABLE sales CASCADE');
-    await client.query('TRUNCATE TABLE stock_adjustments CASCADE');
-    await client.query('TRUNCATE TABLE products CASCADE');
-    await client.query('TRUNCATE TABLE categories CASCADE');
+    // RESTART IDENTITY: mulai ulang auto-increment agar katalog di-reseed identik (ID 1..n).
+    await client.query(
+      `TRUNCATE TABLE stock_movements, inventory_batches, stock_receipt_items,
+                 stock_receipts, sale_items, sales, stock_adjustments,
+                 products, categories RESTART IDENTITY CASCADE`,
+    );
 
     for (const cat of CATEGORIES) {
       await client.query('INSERT INTO categories (name) VALUES ($1)', [cat]);
