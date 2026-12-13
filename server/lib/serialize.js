@@ -28,6 +28,8 @@ function serializeUser(user) {
     shift: user.shift ?? null,
     isActive: user.is_active,
     createdAt: user.created_at,
+    lastLoginAt: user.last_login_at ?? null,
+    updatedAt: user.updated_at ?? null,
   };
 }
 

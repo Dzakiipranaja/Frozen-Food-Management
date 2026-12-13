@@ -36,7 +36,14 @@ router.post('/login', async (req, res) => {
     }
 
     const token = signToken(user);
-    return res.json({ token, user: serializeUser(user) });
+    // Catat waktu login terakhir.
+    await query(`UPDATE users SET last_login_at = NOW() WHERE id = $1`, [user.id]);
+    const { rows: freshUser } = await query(
+      `SELECT id, name, email, role, shift, is_active, created_at, last_login_at, updated_at
+         FROM users WHERE id = $1`,
+      [user.id],
+    );
+    return res.json({ token, user: serializeUser(freshUser[0]) });
   } catch (err) {
     console.error('[auth/login]', err.message);
     return res.status(500).json({ error: 'Terjadi kesalahan server.' });
