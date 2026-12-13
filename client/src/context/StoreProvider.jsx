@@ -1,21 +1,58 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { StoreContext } from './StoreContext'
-import { getStoredProducts } from '../services/productService'
+import { useAuth } from '../hooks/useAuth'
+import { getProducts } from '../services/productService'
 import {
   adjustProductStock,
   createSaleTransaction,
   createStockIn,
-  getStoredStockIns,
-  getStoredTransactions,
+  getStockIns,
+  getTransactions,
   resetAllDemoData,
 } from '../services/transactionService'
 import { isSameLocalDay } from '../utils/format'
 import { computeInventoryAlerts } from '../utils/inventory'
 
 export function StoreProvider({ children }) {
-  const [products, setProducts] = useState(() => getStoredProducts())
-  const [transactions, setTransactions] = useState(() => getStoredTransactions())
-  const [stockIns, setStockIns] = useState(() => getStoredStockIns())
+  const { isAuthenticated } = useAuth()
+  const [products, setProducts] = useState([])
+  const [transactions, setTransactions] = useState([])
+  const [stockIns, setStockIns] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  // Muat seluruh data inventori dari API saat provider pertama kali dipasang.
+  const refreshAll = useCallback(async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const [nextProducts, nextTransactions, nextStockIns] = await Promise.all([
+        getProducts(),
+        getTransactions(),
+        getStockIns(),
+      ])
+      setProducts(nextProducts)
+      setTransactions(nextTransactions)
+      setStockIns(nextStockIns)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal memuat data.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  // Muat data awal setiap kali pengguna berhasil autentikasi.
+  useEffect(() => {
+    if (isAuthenticated) {
+      refreshAll()
+    } else {
+      setProducts([])
+      setTransactions([])
+      setStockIns([])
+      setError('')
+      setLoading(false)
+    }
+  }, [isAuthenticated, refreshAll])
 
   const recordSale = useCallback(async ({ items, paymentMethod, staff }) => {
     const result = await createSaleTransaction({ items, paymentMethod, staff })
@@ -59,6 +96,8 @@ export function StoreProvider({ children }) {
 
   const value = useMemo(
     () => ({
+      loading,
+      error,
       products,
       transactions,
       stockIns,
@@ -69,8 +108,11 @@ export function StoreProvider({ children }) {
       recordStockIn,
       adjustStock,
       resetDemoData,
+      refreshAll,
     }),
     [
+      loading,
+      error,
       products,
       transactions,
       stockIns,
@@ -81,6 +123,7 @@ export function StoreProvider({ children }) {
       recordStockIn,
       adjustStock,
       resetDemoData,
+      refreshAll,
     ],
   )
 
