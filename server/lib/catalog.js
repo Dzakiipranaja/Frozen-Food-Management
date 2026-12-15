@@ -6,7 +6,8 @@ const { serializeProduct } = require('./serialize');
 async function fetchProductsWithBatches({ onlyActive = true } = {}) {
   const where = onlyActive ? 'WHERE p.is_active IS TRUE' : '';
   const { rows } = await query(
-    `SELECT p.id, p.sku, p.name, p.unit, p.movement, p.price, p.stock, p.min_stock,
+    `SELECT p.id, p.sku, p.name, p.brand, p.unit, p.movement, p.movement_status, p.external_id,
+            p.price, p.stock, p.min_stock,
             p.is_active, p.created_at, p.updated_at,
             c.name AS category_name
      FROM products p
