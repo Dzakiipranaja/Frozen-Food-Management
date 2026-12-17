@@ -10,6 +10,7 @@ const PAYMENT_LABEL = {
   qris: 'QRIS',
   transfer: 'Transfer',
   card: 'Debit',
+  unknown: 'Historis',
 };
 
 const ROLE_LABEL = {
@@ -42,9 +43,12 @@ function serializeProduct(row, batches) {
     id: String(row.id),
     sku: row.sku,
     name: row.name,
+    brand: row.brand ?? null,
     category: row.category_name ?? 'Lainnya',
     unit: row.unit ?? 'pcs',
     movement: row.movement ?? 'Fast',
+    movementStatus: row.movement_status ?? 'Aktif',
+    externalId: row.external_id ?? null,
     price: Number(row.price),
     stock: Number(row.stock),
     minStock: Number(row.min_stock),

@@ -7,7 +7,8 @@
     "start": "node index.js",
     "dev": "nodemon index.js",
     "db:migrate": "node migrate.js",
-    "db:seed": "node migrate.js && node seed.js"
+    "db:seed": "node migrate.js && node seed.js",
+    "db:import": "node import_dataset.js"
   },
   "keywords": [],
   "author": "",

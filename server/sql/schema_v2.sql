@@ -19,7 +19,9 @@ CREATE TABLE users (
                   CHECK (role IN ('owner', 'employee')),
     shift         VARCHAR(30),
     is_active     BOOLEAN      NOT NULL DEFAULT TRUE,   -- nonaktifkan, jangan hapus
-    created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+    created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    last_login_at TIMESTAMPTZ,
+    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE categories (
@@ -28,19 +30,23 @@ CREATE TABLE categories (
 );
 
 CREATE TABLE products (
-    id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    sku         VARCHAR(50)   NOT NULL UNIQUE,
-    name        VARCHAR(150)  NOT NULL,
-    category_id BIGINT REFERENCES categories(id) ON DELETE SET NULL,
-    unit        VARCHAR(30)   NOT NULL DEFAULT 'pcs',               -- satuan jual (bungkus, pack, botol, ...)
-    movement    VARCHAR(10)   NOT NULL DEFAULT 'Fast'                -- Fast/Slow (slot Data Science)
-                CHECK (movement IN ('Fast', 'Slow')),
-    price       NUMERIC(12,2) NOT NULL CHECK (price >= 0),
-    min_stock   INT           NOT NULL DEFAULT 0 CHECK (min_stock >= 0),
-    stock       INT           NOT NULL DEFAULT 0 CHECK (stock >= 0), -- cache, jangan diubah manual
-    is_active   BOOLEAN       NOT NULL DEFAULT TRUE,   -- nonaktifkan, jangan hapus
-    created_at  TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
-    updated_at  TIMESTAMPTZ   NOT NULL DEFAULT NOW()
+    id              BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sku             VARCHAR(50)   NOT NULL UNIQUE,
+    name            VARCHAR(150)  NOT NULL,
+    brand           VARCHAR(100),                          -- merek (dari dataset)
+    category_id     BIGINT REFERENCES categories(id) ON DELETE SET NULL,
+    unit            VARCHAR(30)   NOT NULL DEFAULT 'pcs',  -- satuan jual (bungkus, pack, botol, ...)
+    movement        VARCHAR(10)   NOT NULL DEFAULT 'Fast'  -- Fast/Medium/Slow (slot Data Science)
+                    CONSTRAINT chk_products_movement
+                    CHECK (movement IN ('Fast', 'Medium', 'Slow')),
+    movement_status VARCHAR(30)   NOT NULL DEFAULT 'Aktif', -- 'Aktif' / 'Tidak Bergerak'
+    external_id     VARCHAR(50),                           -- id_produk asli dataset (mis. P001)
+    price           NUMERIC(12,2) NOT NULL CHECK (price >= 0),
+    min_stock       INT           NOT NULL DEFAULT 0 CHECK (min_stock >= 0),
+    stock           INT           NOT NULL DEFAULT 0 CHECK (stock >= 0), -- cache, jangan diubah manual
+    is_active       BOOLEAN       NOT NULL DEFAULT TRUE,   -- nonaktifkan, jangan hapus
+    created_at      TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+    updated_at      TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 CREATE INDEX idx_products_category ON products(category_id);
 
@@ -49,8 +55,10 @@ CREATE TABLE sales (
     code              VARCHAR(50)   NOT NULL UNIQUE,
     user_id           BIGINT        NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
     payment_method    VARCHAR(20)   NOT NULL DEFAULT 'cash'
-                      CHECK (payment_method IN ('cash', 'transfer', 'qris', 'card')),
+                      CHECK (payment_method IN ('cash', 'transfer', 'qris', 'card', 'unknown')),
     payment_reference VARCHAR(100),
+    external_id       VARCHAR(50),                          -- id_transaksi asli dataset (mis. DUM-TRX00001)
+    external_reference VARCHAR(50),                         -- id_detail_penjualan / id_pergerakan_stok asli
     total             NUMERIC(14,2) NOT NULL DEFAULT 0 CHECK (total >= 0),
     created_at        TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
@@ -85,7 +93,9 @@ CREATE TABLE stock_receipt_items (
     receipt_id  BIGINT NOT NULL REFERENCES stock_receipts(id) ON DELETE RESTRICT,
     product_id  BIGINT NOT NULL REFERENCES products(id) ON DELETE RESTRICT,
     qty         INT    NOT NULL CHECK (qty > 0),
-    expiry_date DATE   NOT NULL                                   -- wajib
+    unit_cost   NUMERIC(12,2),                               -- harga beli satuan (dari dataset)
+    expiry_date DATE   NOT NULL,                             -- wajib
+    external_id VARCHAR(50)                                  -- id_barang_masuk asli dataset (mis. DUM-BM0001)
 );
 CREATE INDEX idx_receipt_items_receipt ON stock_receipt_items(receipt_id);
 CREATE INDEX idx_receipt_items_product ON stock_receipt_items(product_id);
@@ -190,7 +200,7 @@ CREATE TRIGGER trg_batches_sync_stock
 AFTER INSERT OR UPDATE OR DELETE ON inventory_batches
 FOR EACH ROW EXECUTE FUNCTION fn_sync_product_stock();
 
--- ---------- Trigger: barang masuk -> batch + movement ----------
+-- ---------- Trigger: barang masuk -> batch + movement ---------
 CREATE FUNCTION fn_receipt_item_to_batch() RETURNS TRIGGER
 LANGUAGE plpgsql AS $$
 DECLARE

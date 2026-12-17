@@ -7,9 +7,12 @@ function toFrontendProduct(p) {
   return {
     id: String(p.id),
     name: p.name,
+    brand: p.brand ?? null,
     category: p.category ?? 'Lainnya',
     unit: p.unit ?? 'pcs',
     movement: p.movement ?? 'Fast',
+    movementStatus: p.movementStatus ?? 'Aktif',
+    externalId: p.externalId ?? null,
     price: Number(p.price ?? 0),
     stock: Number(p.stock ?? 0),
     minStock: Number(p.minStock ?? 0),
