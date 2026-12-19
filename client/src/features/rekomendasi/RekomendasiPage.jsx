@@ -102,7 +102,7 @@ function RecommendationTable({ items, emptyTitle, emptyDescription, highlightOrd
 
 export default function RekomendasiPage() {
   const rk = useRekomendasi()
-  const isLoadingAi = rk.aiStatus === 'loading'
+  const isLoadingAi = rk.aiStatus === 'loading' || rk.aiStatus === 'idle'
 
   return (
     <div className="flex flex-col gap-6">
@@ -196,8 +196,8 @@ export default function RekomendasiPage() {
           emptyDescription="Tidak ada produk aktif yang habis atau di bawah batas stok minimum."
         />
         <p className="text-xs text-ink-muted">
-          Angka dihitung dari data penjualan dan stok (rata-rata harian memakai data demo Data
-          Science + transaksi Kasir).
+          Angka dihitung oleh AI dari data penjualan dan stok real-time (rata-rata harian &
+          status kritis/waspada/aman).
         </p>
       </Card>
 
@@ -209,7 +209,7 @@ export default function RekomendasiPage() {
           emptyTitle="Tidak ada produk yang perlu ditunda"
           emptyDescription="Seluruh produk aktif bergerak normal dan tidak menumpuk."
         />
-        <p className="text-xs text-ink-muted">Angka dihitung dari data penjualan dan stok.</p>
+        <p className="text-xs text-ink-muted">Angka dihitung oleh AI dari data penjualan dan stok.</p>
       </Card>
 
       {/* Collapsible Riwayat Ringkasan (Slot Riwayat Gen AI — DUMMY) */}
