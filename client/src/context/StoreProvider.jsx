@@ -3,7 +3,7 @@ import { StoreContext } from './StoreContext'
 import { useAuth } from '../hooks/useAuth'
 import {
   createProduct,
-  getAllProducts,
+  getProducts,
   setProductActive,
   updateProduct,
 } from '../services/productService'
@@ -31,7 +31,7 @@ export function StoreProvider({ children }) {
     setError('')
     try {
       const [nextProducts, nextTransactions, nextStockIns] = await Promise.all([
-        getAllProducts(),
+        getProducts(),
         getTransactions(),
         getStockIns(),
       ])

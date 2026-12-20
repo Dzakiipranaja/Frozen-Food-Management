@@ -1,5 +1,5 @@
 import apiClient from './apiClient'
-import { getAllProducts } from './productService'
+import { getProducts } from './productService'
 
 // Ubah bentuk produk backend -> bentuk produk frontend.
 // Backend: isActive, category (nama), id (string); Frontend: active.
@@ -49,7 +49,7 @@ export async function createSaleTransaction({ items, paymentMethod }) {
     paymentMethod: PAYMENT_TO_API[paymentMethod] ?? paymentMethod,
   })
 
-  const [products, transactions] = await Promise.all([getAllProducts(), getTransactions()])
+  const [products, transactions] = await Promise.all([getProducts(), getTransactions()])
   return { transaction: data.transaction, products, transactions }
 }
 
@@ -73,7 +73,7 @@ export async function createStockIn({ entryDate, invoiceNumber = '', items, note
     })),
   })
 
-  const [products, stockIns] = await Promise.all([getAllProducts(), getStockIns()])
+  const [products, stockIns] = await Promise.all([getProducts(), getStockIns()])
   return { stockIns, products }
 }
 
