@@ -1,0 +1,4 @@
+Threshold,Slow,Medium,Fast
+Slow,13,5,0
+Medium,0,13,3
+Fast,0,5,14

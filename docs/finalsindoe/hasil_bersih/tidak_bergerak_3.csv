@@ -1,0 +1,3 @@
+id_produk,nama_produk,brand,kategori,satuan_stok,harga_jual,sumber,total,rata_mingguan,rata_bulanan,rasio_hari_jual,variasi,status,sisa_stok,th_gabungan,km_gabungan,th_asli,km_asli,kelas_threshold,kelas_kmeans,d_harian,target_stok,saran_pesan,stok_menipis
+P073,Nugget Ayam Sedaaap 500 gr,So Nice Frozen Food,Nugget,Pack,35000,asli,0.0,0.0,0.0,0.0,0.0,Tidak bergerak,72,,,,,Tidak bergerak,Tidak bergerak,0.0,5.0,0,False
+P084,Roti Burger Wijen,Burger Bernardi,Olahan Daging & Ayam,Pack,25000,asli,0.0,0.0,0.0,0.0,0.0,Tidak bergerak,97,,,,,Tidak bergerak,Tidak bergerak,0.0,5.0,0,False

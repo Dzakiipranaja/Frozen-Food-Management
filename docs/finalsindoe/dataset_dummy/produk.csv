@@ -1,0 +1,56 @@
+﻿id_produk,nama_produk,brand,kategori,satuan_stok,harga_jual
+P001,Dumpling Keju,Cedea,Dumpling,Pack,25000
+P002,Dumpling Ayam,Cedea,Dumpling,Pack,25000
+P003,Dumpling Cheese,Jafpa,Dumpling,Pack,23000
+P004,Dumpling Chicken,Jafpa,Dumpling,Pack,23000
+P005,Nugget Ayam,Cedea,Nugget,Pack,30000
+P006,Nugget Ayam,Belfoods,Nugget,Pack,28000
+P007,Nugget Stik,Fiesta,Nugget,Pack,32000
+P008,Sosis Ayam,Belfoods,Sosis,Pack,20000
+P009,Sosis Sapi,Kanzler,Sosis,Pack,35000
+P010,Sosis Mini,Champ,Sosis,Pack,22000
+P011,Bakso Sapi,Cedea,Bakso,Pack,27000
+P012,Bakso Ikan,Cedea,Bakso,Pack,26000
+P013,Bakso Ayam,Fiesta,Bakso,Pack,28000
+P014,Tempura,Cedea,Olahan Ikan,Pack,25000
+P015,Scallop,Cedea,Olahan Ikan,Pack,27000
+P016,Crab Stick,Cedea,Olahan Ikan,Pack,26000
+P017,Fish Roll,Cedea,Olahan Ikan,Pack,25000
+P018,Chikuwa,Cedea,Olahan Ikan,Pack,28000
+P019,Otak-Otak,Cedea,Olahan Ikan,Pack,24000
+P020,Chicken Karage,Fiesta,Olahan Ayam,Pack,35000
+P021,Chicken Pok Pok,Fiesta,Olahan Ayam,Pack,33000
+P022,Kaki Naga,Champ,Olahan Ayam,Pack,28000
+P023,Kentang Goreng,Fiesta,Kentang,Pack,30000
+P024,Kentang Shoestring,So Good,Kentang,Pack,32000
+P025,Kulit Lumpia,Finna,Kulit Olahan,Pack,18000
+P026,Roti Burger,Sari Roti,Roti,Pack,22000
+P027,Roti Maryam,Maryam Jaya,Roti,Pack,25000
+P028,Daging Burger,Kanzler,Olahan Daging,Pack,38000
+P029,Beef Patty,Bernardi,Olahan Daging,Pack,40000
+P030,Chicken Wings,So Good,Olahan Ayam,Pack,37000
+P031,Nugget Dino,So Good,Nugget,Pack,31000
+P032,Nugget Crispy,Belfoods,Nugget,Pack,29000
+P033,Sosis Bratwurst,Kanzler,Sosis,Pack,39000
+P034,Sosis Cocktail,Champ,Sosis,Pack,24000
+P035,Bakso Udang,Cedea,Bakso,Pack,28000
+P036,Bakso Keju,Fiesta,Bakso,Pack,32000
+P037,Bakso Salmon,Cedea,Bakso,Pack,30000
+P038,Fish Nugget,Cedea,Olahan Ikan,Pack,26000
+P039,Surimi Stick,Cedea,Olahan Ikan,Pack,27000
+P040,Ekado,Cedea,Olahan Ikan,Pack,29000
+P041,Kornet Sapi,Bernardi,Olahan Daging,Pack,26000
+P042,Smoked Beef,Bernardi,Olahan Daging,Pack,42000
+P043,Chicken Strip,Fiesta,Olahan Ayam,Pack,34000
+P044,Chicken Nugget Stick,So Good,Nugget,Pack,30000
+P045,Kentang Crinkle Cut,Fiesta,Kentang,Pack,31000
+P046,Kentang Wedges,So Good,Kentang,Pack,33000
+P047,Pangsit Goreng,Finna,Kulit Olahan,Pack,19000
+P048,Kulit Dimsum,Finna,Kulit Olahan,Pack,17000
+P049,Dimsum Ayam,Cedea,Dumpling,Pack,28000
+P050,Gyoza Ayam,Jafpa,Dumpling,Pack,27000
+P051,Roti Hotdog,Sari Roti,Roti,Pack,23000
+P052,Cireng Frozen,Maryam Jaya,Olahan Tepung,Pack,16000
+P053,Tahu Bakso Frozen,Maju Mapan,Bakso,Pack,22000
+P054,Pempek Frozen,Cedea,Olahan Ikan,Pack,29000
+P055,Samosa Daging,Bernardi,Olahan Daging,Pack,27000
