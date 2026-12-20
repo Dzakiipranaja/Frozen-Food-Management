@@ -165,6 +165,12 @@ Target = max(d_harian x (LEAD_TIME + REVIEW + SS_HARI), STOK_MIN)
 Pesan  = min(max(0, Target - sisa_stok), batas umur simpan)
 Batas umur simpan = max(0, d_harian x median umur simpan - sisa_stok)
 ```
+## Temuan dan Ringkasan
+* Jumlah produk Fast, Medium, dan Slow (Threshold Persentil, 108 produk aktif): 36 Fast, 36 Medium, dan 36 Slow (K-Means K=3: 23 Fast, 66 Medium, 19 Slow); produk terlaris: Tempura (P110, 309 pack), roti Hotdog (P085, 303 pack), dan Nugget Dino (P075, 273 pack).
+* Dua produk tidak bergerak (P073 dan P084) padahal stoknya 72 dan 97 pack, jadi tidak disarankan ditambah stoknya.
+* Produk yang perlu dipesan: 20 produk stoknya 0 dan 24 produk stoknya 5 pack atau kurang, dengan total saran pesan 421 pack (di 31 produk).
+* Produk di dekat batas kelas mudah berpindah, jadi dipantau (30 produk beda kelas pada data gabungan, 13 produk pada data asli).
+* Audit batch & FEFO: 0 batch minus, 309 Aman, 7 Hampir kedaluwarsa, dan 96 berisiko tidak habis dari 316 batch.
 
 Hanya produk berstatus Aktif yang mendapat angka pesanan (total saran pesan 421 pack). Produk lain ditinjau manual. Kolom `stok_menipis` bernilai benar bila sisa stok 5 pack atau kurang.
 
