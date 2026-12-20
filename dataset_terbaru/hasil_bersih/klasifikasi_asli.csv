@@ -1,0 +1,54 @@
+id_produk,nama_produk,brand,kategori,satuan_stok,harga_jual,sumber,total,rata_mingguan,rata_bulanan,rasio_hari_jual,variasi,status,sisa_stok,th_gabungan,km_gabungan,kelas_threshold,kelas_kmeans
+P001,Bakso Ayam,Beelfoods Frozen Food,Bakso,Pack,20000,asli,60.0,7.636363636363636,32.72727272727273,0.2,0.49928272076022817,Aktif,42,Medium,Medium,Medium,Fast
+P003,Bakso Ayam Mini,Beelfoods Frozen Food,Bakso,Pack,30000,asli,109.0,13.872727272727273,59.45454545454546,0.3090909090909091,1.0593707733356386,Aktif,7,Fast,Fast,Fast,Fast
+P004,Bakso Daging Sapi dan Ayam,Maju Mapan Frozen Food,Bakso,Pack,45000,asli,67.0,8.527272727272727,36.54545454545455,0.2,1.051471086505137,Aktif,2,Medium,Medium,Medium,Medium
+P007,Bakso Kotak,Maju Mapan Frozen Food,Bakso,Pack,35000,asli,60.0,7.636363636363636,32.72727272727273,0.10909090909090909,1.3231206098266886,Aktif,0,Medium,Medium,Medium,Medium
+P011,Bakso Urat,Maju Mapan Frozen Food,Bakso,Pack,45000,asli,96.0,12.218181818181817,52.36363636363636,0.21818181818181817,1.0783111083623769,Aktif,49,Medium,Medium,Fast,Fast
+P012,Beef Burger,Mister Max Frozen Food,Olahan Daging & Ayam,Pack,50000,asli,45.0,5.7272727272727275,24.545454545454547,0.16363636363636364,1.5010413052278073,Aktif,7,Slow,Medium,Medium,Medium
+P013,Beef Burger Patty,Mister Max Frozen Food,Olahan Daging & Ayam,Pack,65000,asli,64.0,8.145454545454545,34.90909090909091,0.12727272727272726,0.9635211844436945,Aktif,10,Medium,Medium,Medium,Medium
+P015,Beef Patty Mini,Mister Max Frozen Food,Olahan Daging & Ayam,Pack,45000,asli,31.0,3.9454545454545453,16.909090909090907,0.09090909090909091,2.0545491044714193,Aktif,85,Slow,Slow,Slow,Slow
+P016,Beef Patty Original,Mister Max Frozen Food,Olahan Daging & Ayam,Pack,60000,asli,19.0,2.418181818181818,10.363636363636363,0.05454545454545454,2.0437599498253918,Aktif,82,Slow,Slow,Slow,Slow
+P017,Beef Patty Premium,Mister Max Frozen Food,Olahan Daging & Ayam,Pack,55000,asli,86.0,10.945454545454545,46.909090909090914,0.14545454545454545,0.8122074295395497,Aktif,0,Medium,Medium,Fast,Medium
+P018,Bernardi Beef Patties Classic,Burger Bernardi,Olahan Daging & Ayam,Pack,50000,asli,52.0,6.618181818181818,28.363636363636363,0.16363636363636364,1.1706047931962533,Aktif,0,Slow,Medium,Medium,Medium
+P019,Bernardi Beef Patties Classic,Burger Bernardi,Olahan Daging & Ayam,Pack,80000,asli,27.0,3.4363636363636365,14.727272727272727,0.09090909090909091,1.7945433053930824,Aktif,83,Slow,Slow,Slow,Slow
+P020,Cheese Cocktail 500 gr,Kanzler Frozen Food,Frozen Food,Pack,65000,asli,20.0,2.5454545454545454,10.90909090909091,0.05454545454545454,1.7197383521919838,Aktif,70,Slow,Slow,Slow,Slow
+P021,Chicken Burger,Beelfoods Frozen Food,Olahan Daging & Ayam,Pack,30000,asli,111.0,14.127272727272727,60.54545454545454,0.2909090909090909,0.8177381749372943,Aktif,0,Fast,Fast,Fast,Fast
+P023,Chicken Nugget Ceria,Beelfoods Frozen Food,Nugget,Pack,30000,asli,15.0,1.909090909090909,8.181818181818182,0.03636363636363636,2.261104286093986,Aktif,57,Slow,Slow,Slow,Slow
+P024,Chicken Nugget Crunchy,Beelfoods Frozen Food,Nugget,Pack,30000,asli,25.0,3.1818181818181817,13.636363636363637,0.07272727272727272,1.3703527526395043,Aktif,65,Slow,Slow,Slow,Slow
+P025,Chicken Nugget Favorit,Beelfoods Frozen Food,Nugget,Pack,30000,asli,92.0,11.709090909090909,50.18181818181818,0.23636363636363636,1.0918468892796414,Aktif,0,Medium,Medium,Fast,Fast
+P026,Chicken Nugget Original 450 gr,Kanzler Frozen Food,Nugget,Pack,50000,asli,49.0,6.236363636363636,26.727272727272727,0.10909090909090909,1.2488124380700456,Aktif,0,Slow,Medium,Medium,Medium
+P027,Chicken Nugget Safari,Beelfoods Frozen Food,Nugget,Pack,30000,asli,3.0,0.3818181818181818,1.6363636363636362,0.01818181818181818,2.6457513110645907,Aktif,81,Slow,Slow,Slow,Slow
+P028,Chicken Nugget Stick,Beelfoods Frozen Food,Nugget,Pack,27000,asli,37.0,4.709090909090909,20.181818181818183,0.14545454545454545,1.05739825233306,Aktif,82,Slow,Medium,Slow,Medium
+P036,Crispy Chicken Nugget,Beelfoods Frozen Food,Nugget,Pack,35000,asli,51.0,6.49090909090909,27.818181818181817,0.16363636363636364,1.839274216218238,Aktif,12,Slow,Medium,Medium,Medium
+P037,Crispy Chicken Nugget 450 gr,Kanzler Frozen Food,Nugget,Pack,50000,asli,106.0,13.49090909090909,57.81818181818182,0.3090909090909091,0.9694742165173921,Aktif,14,Fast,Fast,Fast,Fast
+P038,Crispy Chicken Nugget Spicy 450 gr,Kanzler Frozen Food,Nugget,Pack,55000,asli,80.0,10.181818181818182,43.63636363636364,0.18181818181818182,1.089238577156585,Aktif,9,Medium,Medium,Fast,Medium
+P040,Daging Burger Sapi,Burger Bernardi,Olahan Daging & Ayam,Pack,75000,asli,126.0,16.03636363636364,68.72727272727273,0.3090909090909091,0.8356732302312426,Aktif,15,Fast,Fast,Fast,Fast
+P049,Frozen French Fries,Beelfoods Frozen Food,Kentang,Pack,35000,asli,28.0,3.5636363636363635,15.272727272727272,0.07272727272727272,1.9311050377094112,Aktif,47,Slow,Slow,Slow,Slow
+P050,Gentuk Frozen,Produk Titipan,Olahan Daging & Ayam,Pack,10000,asli,145.0,18.454545454545453,79.0909090909091,0.38181818181818183,0.5130976691216149,Aktif,0,Fast,Fast,Fast,Fast
+P052,Ikan Olahan Bentuk Bintang,ILM Frozen Food,Olahan Ikan,Pack,15000,asli,71.0,9.036363636363637,38.727272727272734,0.16363636363636364,1.1475488426326788,Aktif,0,Medium,Medium,Medium,Medium
+P053,Ikan Olahan Bentuk Panda,ILM Frozen Food,Olahan Ikan,Pack,15000,asli,74.0,9.418181818181818,40.36363636363637,0.18181818181818182,0.6595831371249908,Aktif,24,Medium,Medium,Medium,Fast
+P054,Ikan Olahan Bentuk Scallop,ILM Frozen Food,Olahan Ikan,Pack,15000,asli,86.0,10.945454545454545,46.909090909090914,0.18181818181818182,1.2754600291225102,Aktif,59,Medium,Medium,Fast,Medium
+P055,Ikan Olahan Bentuk Sukoi,ILM Frozen Food,Olahan Ikan,Pack,15000,asli,90.0,11.454545454545455,49.09090909090909,0.21818181818181817,0.6727194365626863,Aktif,0,Medium,Medium,Fast,Fast
+P056,Ikan Olahan Soki,ILM Frozen Food,Olahan Ikan,Pack,30000,asli,118.0,15.01818181818182,64.36363636363636,0.2545454545454545,0.7325876114731373,Aktif,20,Fast,Fast,Fast,Fast
+P057,Ikan Olahan Soki Stik,ILM Frozen Food,Olahan Ikan,Pack,35000,asli,7.0,0.8909090909090909,3.818181818181818,0.03636363636363636,2.6457513110645907,Aktif,90,Slow,Slow,Slow,Slow
+P058,Ikan Olahan Tempura,ILM Frozen Food,Olahan Ikan,Pack,15000,asli,54.0,6.872727272727273,29.454545454545453,0.18181818181818182,1.281691912972698,Aktif,3,Medium,Medium,Medium,Medium
+P059,Ikan Olahan Tempura Kotak,ILM Frozen Food,Olahan Ikan,Pack,15000,asli,44.0,5.6000000000000005,24.0,0.14545454545454545,1.3717381124810295,Aktif,46,Slow,Medium,Medium,Medium
+P070,Nugget Ayam 1 kg,So Eco Frozen Food,Nugget,Pack,30000,asli,79.0,10.054545454545455,43.090909090909086,0.2,1.0629394636432437,Aktif,0,Medium,Medium,Fast,Medium
+P071,Nugget Ayam 500 gr,So Eco Frozen Food,Nugget,Pack,35000,asli,103.0,13.10909090909091,56.18181818181819,0.2909090909090909,0.49402711317327835,Aktif,7,Fast,Fast,Fast,Fast
+P072,Nugget Ayam Sedaaap 250 gr,So Nice Frozen Food,Nugget,Pack,15000,asli,105.0,13.363636363636363,57.27272727272727,0.3090909090909091,0.777088583539011,Aktif,11,Fast,Fast,Fast,Fast
+P077,Original Cocktail 250 gr,Kanzler Frozen Food,Frozen Food,Pack,45000,asli,50.0,6.363636363636363,27.272727272727273,0.2,1.2500578690308404,Aktif,33,Slow,Medium,Medium,Medium
+P078,Original Cocktail 500 gr,Kanzler Frozen Food,Frozen Food,Pack,55000,asli,74.0,9.418181818181818,40.36363636363637,0.21818181818181817,0.5874861460348463,Aktif,30,Medium,Medium,Medium,Fast
+P083,Roti Burger Bernardi,Burger Bernardi,Olahan Daging & Ayam,Pack,30000,asli,22.0,2.8000000000000003,12.0,0.09090909090909091,2.1973290258050633,Aktif,84,Slow,Slow,Slow,Slow
+P089,Sempol,Produk Titipan,Olahan Daging & Ayam,Pack,25000,asli,79.0,10.054545454545455,43.090909090909086,0.16363636363636364,1.6012533146056722,Aktif,0,Medium,Medium,Fast,Medium
+P090,Slice Beef,Produk Titipan,Olahan Daging & Ayam,Pack,45000,asli,53.0,6.745454545454545,28.90909090909091,0.14545454545454545,1.0367400503370114,Aktif,41,Medium,Medium,Medium,Medium
+P091,Slice Beef Premium,Produk Titipan,Olahan Daging & Ayam,Pack,65000,asli,112.0,14.254545454545454,61.090909090909086,0.18181818181818182,0.82915619758885,Aktif,0,Fast,Medium,Fast,Fast
+P092,Slice Chicken,Produk Titipan,Olahan Daging & Ayam,Pack,35000,asli,63.0,8.01818181818182,34.36363636363637,0.16363636363636364,0.6635730691544043,Aktif,16,Medium,Medium,Medium,Medium
+P093,Slice Chicken Premium,Produk Titipan,Olahan Daging & Ayam,Pack,50000,asli,1.0,0.12727272727272726,0.5454545454545454,0.01818181818181818,2.6457513110645907,Aktif,132,Slow,Slow,Slow,Slow
+P096,Sosis Ayam 1 kg,Mister Max Frozen Food,Sosis,Pack,45000,asli,40.0,5.090909090909091,21.81818181818182,0.14545454545454545,0.9936255163121901,Aktif,9,Slow,Medium,Slow,Medium
+P097,Sosis Ayam 750 gr,Mister Max Frozen Food,Sosis,Pack,35000,asli,90.0,11.454545454545455,49.09090909090909,0.21818181818181817,1.0184915821353941,Aktif,0,Medium,Medium,Fast,Fast
+P098,Sosis Ayam Uenaaak,Beelfoods Frozen Food,Sosis,Pack,25000,asli,42.0,5.345454545454546,22.90909090909091,0.05454545454545454,1.8358568490953673,Aktif,0,Slow,Slow,Slow,Slow
+P099,Sosis Bakar Jumbo (12 pcs),Mister Max Frozen Food,Sosis,Pack,55000,asli,101.0,12.854545454545455,55.09090909090909,0.23636363636363636,1.1108102687833892,Aktif,1,Fast,Medium,Fast,Fast
+P100,Sosis Bakar Jumbo (14 pcs),Mister Max Frozen Food,Sosis,Pack,55000,asli,41.0,5.218181818181819,22.363636363636363,0.09090909090909091,1.2906103956412638,Aktif,56,Slow,Medium,Slow,Medium
+P101,Sosis Bakar Jumbo (8 pcs),Mister Max Frozen Food,Sosis,Pack,35000,asli,24.0,3.0545454545454542,13.09090909090909,0.07272727272727272,2.2833181264700433,Aktif,11,Slow,Slow,Slow,Slow
+P102,Sosis Bakar Mini (12 pcs),Mister Max Frozen Food,Sosis,Pack,35000,asli,33.0,4.2,18.0,0.18181818181818182,1.1273124382057236,Aktif,79,Slow,Medium,Slow,Medium
+P103,Sosis Bakar Mini (14 pcs),Mister Max Frozen Food,Sosis,Pack,40000,asli,41.0,5.218181818181819,22.363636363636363,0.10909090909090909,1.377919129158334,Aktif,30,Slow,Medium,Slow,Medium

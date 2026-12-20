@@ -1,0 +1,17 @@
+﻿id_pergerakan_stok,tanggal,id_produk,id_barang_masuk,jenis_pergerakan,jumlah,satuan_stok,keterangan
+PS00001,2026-10-01 14:21:35,P022,BM0022,Produk Cacat,1,Pack,Kondisi produk tidak layak jual
+PS00002,2026-10-10 16:46:05,P025,BM0066,Produk Cacat,3,Pack,Kondisi produk tidak layak jual
+PS00003,2026-10-16 14:57:44,P049,BM0108,Barang Rusak,3,Pack,Kemasan rusak atau bocor saat penyimpanan
+PS00004,2026-11-11 08:46:25,P016,BM0102,Kedaluwarsa,14,Pack,Produk melewati tanggal kedaluwarsa
+PS00005,2026-11-13 08:04:30,P040,BM0058,Kedaluwarsa,6,Pack,Produk melewati tanggal kedaluwarsa
+PS00006,2026-11-17 17:26:12,P036,BM0115,Produk Cacat,2,Pack,Kondisi produk tidak layak jual
+PS00007,2026-11-22 14:41:29,P042,BM0042,Barang Rusak,1,Pack,Kemasan rusak atau bocor saat penyimpanan
+PS00008,2026-11-23 08:25:47,P040,BM0144,Kedaluwarsa,18,Pack,Produk melewati tanggal kedaluwarsa
+PS00009,2026-11-23 16:07:59,P003,BM0223,Barang Rusak,1,Pack,Kemasan rusak atau bocor saat penyimpanan
+PS00010,2026-11-25 09:03:06,P027,BM0072,Kedaluwarsa,25,Pack,Produk melewati tanggal kedaluwarsa
+PS00012,2026-11-25 09:08:50,P035,BM0161,Kedaluwarsa,13,Pack,Produk melewati tanggal kedaluwarsa
+PS00011,2026-11-25 09:27:46,P033,BM0139,Kedaluwarsa,11,Pack,Produk melewati tanggal kedaluwarsa
+PS00013,2026-11-27 16:10:52,P045,BM0149,Produk Cacat,3,Pack,Kondisi produk tidak layak jual
+PS00014,2026-11-28 17:13:07,P011,BM0275,Produk Cacat,1,Pack,Kondisi produk tidak layak jual
+PS00015,2026-12-04 08:09:45,P028,BM0191,Kedaluwarsa,3,Pack,Produk melewati tanggal kedaluwarsa
+PS00016,2026-12-05 15:13:27,P021,BM0276,Barang Rusak,2,Pack,Kemasan rusak atau bocor saat penyimpanan

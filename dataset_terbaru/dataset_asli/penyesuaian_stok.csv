@@ -1,0 +1,10 @@
+﻿id_pergerakan_stok,tanggal,id_produk,id_barang_masuk,jenis_pergerakan,jumlah,satuan_stok,keterangan
+PS00001,2026-10-05 17:22:55,P013,BM0013,Barang Rusak,2,Pack,Kemasan rusak atau bocor saat penyimpanan
+PS00002,2026-10-06 15:42:32,P015,BM0015,Produk Cacat,1,Pack,Kondisi produk tidak layak jual
+PS00003,2026-10-17 14:50:10,P002,BM0002,Produk Cacat,1,Pack,Kondisi produk tidak layak jual
+PS00004,2026-10-21 13:56:30,P019,BM0118,Barang Rusak,2,Pack,Kemasan rusak atau bocor saat penyimpanan
+PS00005,2026-10-23 17:15:52,P004,BM0127,Barang Rusak,1,Pack,Kemasan rusak atau bocor saat penyimpanan
+PS00006,2026-10-27 13:24:07,P023,BM0098,Barang Rusak,2,Pack,Kemasan rusak atau bocor saat penyimpanan
+PS00007,2026-11-04 17:13:26,P037,BM0131,Produk Cacat,2,Pack,Kondisi produk tidak layak jual
+PS00008,2026-11-18 18:28:44,P042,BM0232,Barang Rusak,1,Pack,Kemasan rusak atau bocor saat penyimpanan
+PS00009,2026-11-21 16:55:13,P044,BM0044,Produk Cacat,1,Pack,Kondisi produk tidak layak jual
