@@ -1,11 +1,12 @@
 const express = require('express');
 const { pool } = require('../db');
 const { serializeAdjustment } = require('../lib/serialize');
-const { requireAuth } = require('../middleware/auth');
+const { requireAuth, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
 
-router.use(requireAuth);
+// Penyesuaian stok & pembuangan batch kedaluwarsa khusus pemilik.
+router.use(requireAuth, requireRole('owner'));
 
 // POST /api/v1/stock-adjustments
 // Dua mode:
@@ -60,10 +61,9 @@ router.post('/', async (req, res) => {
 
     await client.query('COMMIT');
 
-    // Ambil produk terbaru agar frontend bisa refresh dari DB (bukan cache).
+    // Ambil seluruh produk terbaru (termasuk nonaktif) untuk state Pemilik.
     const { fetchProductsWithBatches } = require('../lib/catalog');
-    const products = await fetchProductsWithBatches({ onlyActive: true });
-    const product = products.find((p) => p.id === adjustment.productId) ?? null;
+    const products = await fetchProductsWithBatches({ onlyActive: false });
 
     return res.status(201).json({ adjustment, products });
   } catch (err) {

@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { StoreContext } from './StoreContext'
 import { useAuth } from '../hooks/useAuth'
+import { ROLES } from '../routes/menuConfig'
 import {
   createProduct,
+  getAllProducts,
   getProducts,
   setProductActive,
   updateProduct,
@@ -19,7 +21,9 @@ import { isSameLocalDay } from '../utils/format'
 import { computeInventoryAlerts } from '../utils/inventory'
 
 export function StoreProvider({ children }) {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, user } = useAuth()
+  const isOwner = user?.role === ROLES.PEMILIK
+
   const [products, setProducts] = useState([])
   const [transactions, setTransactions] = useState([])
   const [stockIns, setStockIns] = useState([])
@@ -30,8 +34,9 @@ export function StoreProvider({ children }) {
     setLoading(true)
     setError('')
     try {
+      const fetchCatalog = isOwner ? getAllProducts : getProducts
       const [nextProducts, nextTransactions, nextStockIns] = await Promise.all([
-        getProducts(),
+        fetchCatalog(),
         getTransactions(),
         getStockIns(),
       ])
@@ -43,34 +48,75 @@ export function StoreProvider({ children }) {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [isOwner])
 
-  // Muat data setiap kali pengguna berhasil autentikasi.
+  // Muat data setiap kali pengguna berhasil autentikasi (role-aware: Pemilik vs Pegawai).
   useEffect(() => {
-    if (isAuthenticated) {
-      refreshAll()
-    } else {
-      setProducts([])
-      setTransactions([])
-      setStockIns([])
+    let cancelled = false
+
+    async function syncStore() {
+      if (!isAuthenticated) {
+        setProducts([])
+        setTransactions([])
+        setStockIns([])
+        setError('')
+        setLoading(false)
+        return
+      }
+
+      setLoading(true)
       setError('')
-      setLoading(false)
+      try {
+        const fetchCatalog = isOwner ? getAllProducts : getProducts
+        const [nextProducts, nextTransactions, nextStockIns] = await Promise.all([
+          fetchCatalog(),
+          getTransactions(),
+          getStockIns(),
+        ])
+        if (cancelled) return
+        setProducts(nextProducts)
+        setTransactions(nextTransactions)
+        setStockIns(nextStockIns)
+      } catch (err) {
+        if (cancelled) return
+        setError(err instanceof Error ? err.message : 'Gagal memuat data.')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
     }
-  }, [isAuthenticated, refreshAll])
 
-  const recordSale = useCallback(async ({ items, paymentMethod, staff }) => {
-    const result = await createSaleTransaction({ items, paymentMethod, staff })
-    setProducts(result.products)
-    setTransactions(result.transactions)
-    return result.transaction
-  }, [])
+    syncStore()
+    return () => {
+      cancelled = true
+    }
+  }, [isAuthenticated, isOwner])
 
-  const recordStockIn = useCallback(async ({ entryDate, invoiceNumber, items, note, staff }) => {
-    const result = await createStockIn({ entryDate, invoiceNumber, items, note, staff })
-    setProducts(result.products)
-    setStockIns(result.stockIns)
-    return result.stockIns
-  }, [])
+  const recordSale = useCallback(
+    async ({ items, paymentMethod, staff }) => {
+      const result = await createSaleTransaction({ items, paymentMethod, staff, isOwner })
+      setProducts(result.products)
+      setTransactions(result.transactions)
+      return result.transaction
+    },
+    [isOwner],
+  )
+
+  const recordStockIn = useCallback(
+    async ({ entryDate, invoiceNumber, items, note, staff }) => {
+      const result = await createStockIn({
+        entryDate,
+        invoiceNumber,
+        items,
+        note,
+        staff,
+        isOwner,
+      })
+      setProducts(result.products)
+      setStockIns(result.stockIns)
+      return result.stockIns
+    },
+    [isOwner],
+  )
 
   const adjustStock = useCallback(async (payload) => {
     const result = await adjustProductStock(payload)

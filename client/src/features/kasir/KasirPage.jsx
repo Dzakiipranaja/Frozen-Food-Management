@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { ShoppingCart } from 'lucide-react'
-import { Button, Modal } from '../../components/ui'
+import { AlertCircle, RefreshCw, ShoppingCart } from 'lucide-react'
+import { Button, Card, Modal, Spinner } from '../../components/ui'
+import { useStore } from '../../hooks/useStore'
 import { cn } from '../../utils/cn'
 import { formatRupiah } from '../../utils/format'
 import CartPanel from './CartPanel'
@@ -14,6 +15,7 @@ const TABS = [
 ]
 
 export default function KasirPage() {
+  const { loading: storeLoading, error: storeError, refreshAll } = useStore()
   const kasir = useKasir()
   const [mobileCartOpen, setMobileCartOpen] = useState(false)
 
@@ -74,7 +76,27 @@ export default function KasirPage() {
         </button>
       </div>
 
-      {kasir.activeTab === 'transaksi' ? (
+      {storeError && (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-danger/30 bg-danger-soft px-4 py-3 text-sm font-medium text-danger"
+        >
+          <div className="flex items-center gap-2">
+            <AlertCircle size={18} aria-hidden="true" className="shrink-0" />
+            <span>{storeError}</span>
+          </div>
+          <Button variant="secondary" size="sm" leftIcon={RefreshCw} onClick={refreshAll}>
+            Coba Lagi
+          </Button>
+        </div>
+      )}
+
+      {storeLoading && kasir.filteredProducts.length === 0 ? (
+        <Card padding="p-8" className="flex flex-col items-center justify-center gap-3 text-center">
+          <Spinner size={28} className="text-brand" label="Memuat katalog produk" />
+          <p className="text-sm font-medium text-ink-muted">Memuat data produk dari server...</p>
+        </Card>
+      ) : kasir.activeTab === 'transaksi' ? (
         <div
           id="panel-transaksi"
           role="tabpanel"

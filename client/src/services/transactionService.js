@@ -1,5 +1,5 @@
 import apiClient from './apiClient'
-import { getProducts } from './productService'
+import { getAllProducts, getProducts } from './productService'
 
 // Ubah bentuk produk backend -> bentuk produk frontend.
 // Backend: isActive, category (nama), id (string); Frontend: active.
@@ -24,12 +24,8 @@ function toFrontendProduct(p) {
   }
 }
 
-// Map label metode pembayaran frontend -> nilai DB.
-const PAYMENT_TO_API = {
-  Tunai: 'cash',
-  QRIS: 'qris',
-  Debit: 'card',
-  Transfer: 'transfer',
+function fetchProductsForRole(isOwner) {
+  return isOwner ? getAllProducts() : getProducts()
 }
 
 // GET /api/v1/transactions
@@ -40,16 +36,20 @@ export async function getTransactions() {
 
 // POST /api/v1/transactions
 // Mencatat penjualan dari Kasir; stok & batch dipotong FEFO di database.
-export async function createSaleTransaction({ items, paymentMethod }) {
+// Backend sales.routes.js memetakan label 'Tunai' | 'QRIS' | 'Debit' -> 'cash' | 'qris' | 'card'.
+export async function createSaleTransaction({ items, paymentMethod, isOwner = false }) {
   const { data } = await apiClient.post('/transactions', {
     items: (items ?? []).map((item) => ({
       productId: item.productId,
       qty: Number(item.qty),
     })),
-    paymentMethod: PAYMENT_TO_API[paymentMethod] ?? paymentMethod,
+    paymentMethod,
   })
 
-  const [products, transactions] = await Promise.all([getProducts(), getTransactions()])
+  const [products, transactions] = await Promise.all([
+    fetchProductsForRole(isOwner),
+    getTransactions(),
+  ])
   return { transaction: data.transaction, products, transactions }
 }
 
@@ -61,8 +61,14 @@ export async function getStockIns() {
 
 // POST /api/v1/stock-in
 // Mencatat kiriman barang masuk (multi-item); batch FEFO dibuat otomatis di DB.
-export async function createStockIn({ entryDate, invoiceNumber = '', items, note = '' }) {
-  const { data } = await apiClient.post('/stock-in', {
+export async function createStockIn({
+  entryDate,
+  invoiceNumber = '',
+  items,
+  note = '',
+  isOwner = false,
+}) {
+  await apiClient.post('/stock-in', {
     entryDate,
     invoiceNumber,
     note,
@@ -73,7 +79,7 @@ export async function createStockIn({ entryDate, invoiceNumber = '', items, note
     })),
   })
 
-  const [products, stockIns] = await Promise.all([getProducts(), getStockIns()])
+  const [products, stockIns] = await Promise.all([fetchProductsForRole(isOwner), getStockIns()])
   return { stockIns, products }
 }
 

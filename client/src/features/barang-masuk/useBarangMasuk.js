@@ -33,6 +33,7 @@ export function useBarangMasuk() {
   const [note, setNote] = useState('')
 
   const [selectedProductId, setSelectedProductId] = useState(() => products[0]?.id ?? '')
+  const effectiveProductId = selectedProductId || products[0]?.id || ''
   const [qtyInput, setQtyInput] = useState('1')
   const [expiryDate, setExpiryDate] = useState('')
 
@@ -114,7 +115,7 @@ export function useBarangMasuk() {
   const addDraftItem = useCallback(() => {
     setSubmitError('')
     const entryErrors = validateDraftEntry({
-      productId: selectedProductId,
+      productId: effectiveProductId,
       qtyInput,
       expiryDate,
     })
@@ -124,7 +125,7 @@ export function useBarangMasuk() {
       return false
     }
 
-    const product = productMap.get(selectedProductId)
+    const product = productMap.get(effectiveProductId)
     if (!product) {
       setErrors((prev) => ({ ...prev, productId: 'Produk tidak valid' }))
       return false
@@ -149,7 +150,7 @@ export function useBarangMasuk() {
       return next
     })
     return true
-  }, [expiryDate, productMap, qtyInput, selectedProductId])
+  }, [effectiveProductId, expiryDate, productMap, qtyInput])
 
   const removeDraftItem = useCallback((draftId) => {
     setDraftItems((prev) => prev.filter((item) => item.draftId !== draftId))
@@ -189,14 +190,14 @@ export function useBarangMasuk() {
 
       if (userFilledCurrentRow) {
         const currentErrors = validateDraftEntry({
-          productId: selectedProductId,
+          productId: effectiveProductId,
           qtyInput,
           expiryDate,
         })
         if (Object.keys(currentErrors).length > 0) {
           Object.assign(nextErrors, currentErrors)
         } else {
-          const product = productMap.get(selectedProductId)
+          const product = productMap.get(effectiveProductId)
           if (product) {
             itemsToSave.push({
               productId: product.id,
@@ -266,7 +267,7 @@ export function useBarangMasuk() {
       productMap,
       qtyInput,
       recordStockIn,
-      selectedProductId,
+      effectiveProductId,
       toast,
       user,
     ],
@@ -280,7 +281,7 @@ export function useBarangMasuk() {
     setInvoiceNumber,
     note,
     setNote,
-    selectedProductId,
+    selectedProductId: effectiveProductId,
     qtyInput,
     expiryDate,
     draftItems,

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, Check, CheckCircle2, Menu, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import logo from '../../assets/logo.png'
@@ -10,6 +10,7 @@ import {
   PROBLEMS,
   WORKFLOW_STEPS,
 } from '../../data/landingData'
+import { warmUpServer } from '../../services/apiClient'
 import HeroMockup from './HeroMockup'
 
 const HERO_PATTERN_BG =
@@ -26,6 +27,11 @@ const HERO_POINTS = [
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  // Bangunkan server Render lebih awal sejak pengguna membuka Landing Page.
+  useEffect(() => {
+    warmUpServer()
+  }, [])
 
   const handleAnchorClick = (e, href) => {
     const target = document.querySelector(href)

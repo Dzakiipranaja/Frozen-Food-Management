@@ -11,7 +11,7 @@ const router = express.Router();
 // Frontend mengirim "username"; di DB disimpan di kolom email.
 router.post('/login', async (req, res) => {
   try {
-    const username = String(req.body?.username ?? '').trim();
+    const username = String(req.body?.username ?? '').trim().toLowerCase();
     const password = String(req.body?.password ?? '');
 
     if (!username || !password) {
@@ -21,7 +21,7 @@ router.post('/login', async (req, res) => {
     }
 
     const { rows } = await query(
-      `SELECT * FROM users WHERE email = $1 AND is_active = TRUE`,
+      `SELECT * FROM users WHERE LOWER(email) = $1`,
       [username],
     );
 
@@ -35,12 +35,17 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Username atau kata sandi salah. Coba lagi.' });
     }
 
+    if (user.is_active === false) {
+      return res.status(403).json({ error: 'Akun ini sedang dinonaktifkan. Hubungi Pemilik.' });
+    }
+
     const token = signToken(user);
-    // Catat waktu login terakhir.
-    await query(`UPDATE users SET last_login_at = NOW() WHERE id = $1`, [user.id]);
+    // Satu query UPDATE ... RETURNING untuk mengurangi latensi login ke Neon PostgreSQL.
     const { rows: freshUser } = await query(
-      `SELECT id, name, email, role, shift, is_active, created_at, last_login_at, updated_at
-         FROM users WHERE id = $1`,
+      `UPDATE users
+          SET last_login_at = NOW()
+        WHERE id = $1
+        RETURNING id, name, email, role, shift, is_active, created_at, last_login_at, updated_at`,
       [user.id],
     );
     return res.json({ token, user: serializeUser(freshUser[0]) });

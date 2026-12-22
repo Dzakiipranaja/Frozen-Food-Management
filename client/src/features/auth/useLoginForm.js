@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { useToast } from '../../hooks/useToast'
 import { DEFAULT_HOME_BY_ROLE } from '../../routes/menuConfig'
+import { warmUpServer } from '../../services/apiClient'
 
 export function useLoginForm() {
   const { login } = useAuth()
@@ -14,6 +15,12 @@ export function useLoginForm() {
   const [fieldErrors, setFieldErrors] = useState({})
   const [authError, setAuthError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [slowHint, setSlowHint] = useState(false)
+
+  // Bangunkan server Render di latar belakang saat halaman Login dibuka.
+  useEffect(() => {
+    warmUpServer()
+  }, [])
 
   const handleUsernameChange = (e) => {
     setUsername(e.target.value)
@@ -50,6 +57,9 @@ export function useLoginForm() {
     setFieldErrors({})
     setAuthError('')
     setLoading(true)
+    setSlowHint(false)
+
+    const slowTimer = setTimeout(() => setSlowHint(true), 3500)
 
     try {
       const session = await login({ username, password })
@@ -59,6 +69,8 @@ export function useLoginForm() {
     } catch (err) {
       setAuthError(err?.message || 'Username atau kata sandi salah. Coba lagi.')
     } finally {
+      clearTimeout(slowTimer)
+      setSlowHint(false)
       setLoading(false)
     }
   }
@@ -69,6 +81,7 @@ export function useLoginForm() {
     fieldErrors,
     authError,
     loading,
+    slowHint,
     handleUsernameChange,
     handlePasswordChange,
     fillDemoCredentials,

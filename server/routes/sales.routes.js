@@ -88,8 +88,17 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ error: 'Keranjang masih kosong. Pilih minimal satu produk.' });
   }
 
-  // Normalisasi metode bayar frontend -> nilai DB
-  const methodMap = { Tunai: 'cash', QRIS: 'qris', Debit: 'card', Transfer: 'transfer' };
+  // Normalisasi metode bayar (terima label frontend maupun kode DB agar konsisten)
+  const methodMap = {
+    Tunai: 'cash',
+    QRIS: 'qris',
+    Debit: 'card',
+    Transfer: 'transfer',
+    cash: 'cash',
+    qris: 'qris',
+    card: 'card',
+    transfer: 'transfer',
+  };
   const payment_method = methodMap[paymentMethod] ?? 'cash';
 
   const payload = items.map((item) => ({

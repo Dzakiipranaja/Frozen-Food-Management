@@ -65,7 +65,7 @@ Tambahkan (nilai **rahasia** jangan di luar platform):
 | `CORS_ORIGIN` | URL frontend **Vercel**, mis. `https://sindoe135.vercel.app` |
 | `NODE_ENV` | `production` |
 | `AI_SERVICE_URL` | `https://sindoe135-ai-service.vercel.app` |
-| `AI_SERVICE_API_KEY` | `xpzmvZuE8ciTOH9bhWtQVoBe6KIfYPRl` (key Verceel) |
+| `AI_SERVICE_API_KEY` | `<AI_SERVICE_API_KEY dari layanan AI>` (atur lewat env Render) |
 
 > Jangan set `PGHOST/PGUSER` dll. di Render — biarkan hanya `DATABASE_URL` menentukan koneksi Neon.
 

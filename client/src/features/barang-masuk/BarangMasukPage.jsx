@@ -1,5 +1,6 @@
-import { AlertCircle, Minus, Package, Plus, Trash2 } from 'lucide-react'
-import { Button, Card, Input } from '../../components/ui'
+import { AlertCircle, Minus, Package, Plus, RefreshCw, Trash2 } from 'lucide-react'
+import { Button, Card, Input, Spinner } from '../../components/ui'
+import { useStore } from '../../hooks/useStore'
 import { cn } from '../../utils/cn'
 import { fieldControl } from '../../utils/fieldStyles'
 import { formatTanggalPendek } from '../../utils/format'
@@ -8,10 +9,34 @@ import TodayStockInPanel from './TodayStockInPanel'
 import { useBarangMasuk } from './useBarangMasuk'
 
 export default function BarangMasukPage() {
+  const { loading: storeLoading, error: storeError, refreshAll } = useStore()
   const form = useBarangMasuk()
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="flex flex-col gap-5">
+      {storeError && (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-danger/30 bg-danger-soft px-4 py-3 text-sm font-medium text-danger"
+        >
+          <div className="flex items-center gap-2">
+            <AlertCircle size={18} aria-hidden="true" className="shrink-0" />
+            <span>{storeError}</span>
+          </div>
+          <Button variant="secondary" size="sm" leftIcon={RefreshCw} onClick={refreshAll}>
+            Coba Lagi
+          </Button>
+        </div>
+      )}
+
+      {storeLoading && form.products.length === 0 && (
+        <Card padding="p-4" className="flex items-center gap-3">
+          <Spinner size={20} className="text-brand" label="Memuat data produk" />
+          <span className="text-sm font-medium text-ink-muted">Memuat daftar produk...</span>
+        </Card>
+      )}
+
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px]">
       <Card padding="p-5 sm:p-6">
         <div className="border-b border-line pb-4">
           <h2 className="text-xl font-semibold text-ink">Catat Barang Masuk</h2>
@@ -225,6 +250,7 @@ export default function BarangMasukPage() {
       </Card>
 
       <TodayStockInPanel entries={form.todayStockIns} />
+      </div>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useAuth } from '../../hooks/useAuth'
 import { useStore } from '../../hooks/useStore'
 import { useToast } from '../../hooks/useToast'
 import { getStoredAiHistory } from '../../services/insightService'
@@ -42,6 +43,7 @@ function mapRestockItem(item, productMap) {
 }
 
 export function useRekomendasi() {
+  const { isAuthenticated } = useAuth()
   const { products } = useStore()
   const toast = useToast()
 
@@ -149,13 +151,16 @@ export function useRekomendasi() {
     }
   }, [productMap, toast])
 
-  // Muat otomatis saat halaman pertama dibuka & ada token autentikasi.
-  const { isAuthenticated } = useAuthenticatedFlag()
+  // Muat otomatis sekali saat halaman pertama dibuka & sesi terautentikasi.
+  const initialLoadedRef = useRef(false)
   useEffect(() => {
-    if (isAuthenticated && aiStatus === 'idle') {
+    if (!isAuthenticated || initialLoadedRef.current) return
+    initialLoadedRef.current = true
+    const timer = setTimeout(() => {
       refreshAiSummary()
-    }
-  }, [isAuthenticated, aiStatus, refreshAiSummary])
+    }, 0)
+    return () => clearTimeout(timer)
+  }, [isAuthenticated, refreshAiSummary])
 
   const latestSummary = useMemo(() => {
     const saved = aiHistory.find((item) => item.status === 'Tersimpan')
@@ -200,19 +205,4 @@ export function useRekomendasi() {
     refreshAiSummary,
     copyOrderList,
   }
-}
-
-// Baca dari localStorage apakah sesi aktif (token ada), tanpa hook autentikasi penuh.
-function useAuthenticatedFlag() {
-  const [flag, setFlag] = useState(false)
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem('sindoe_135_session')
-      const hasToken = !!raw && JSON.parse(raw)?.token
-      setFlag(Boolean(hasToken))
-    } catch {
-      setFlag(false)
-    }
-  }, [])
-  return { isAuthenticated: flag }
 }

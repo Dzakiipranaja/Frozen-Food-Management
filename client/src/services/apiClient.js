@@ -10,9 +10,10 @@ export const API_BASE_URL =
 
 const SESSION_KEY = 'sindoe_135_session'
 
+// Timeout 45 detik agar tetap aman saat backend Render free-tier mengalami cold start.
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: 45000,
   headers: { 'Content-Type': 'application/json' },
 })
 
@@ -36,13 +37,29 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    const isTimeout = error.code === 'ECONNABORTED'
     const message =
       error.response?.data?.error ||
-      (error.response ? `Gagal terhubung (${error.response.status}).` : 'Tidak ada koneksi ke server.')
+      (isTimeout
+        ? 'Server sedang menyiapkan koneksi (cold start). Silakan coba lagi sebentar.'
+        : error.response
+          ? `Gagal terhubung (${error.response.status}).`
+          : 'Tidak ada koneksi ke server.')
     error.message = message
     return Promise.reject(error)
   },
 )
+
+// Ping ringan ke endpoint health check (/api) di latar belakang untuk membangunkan server Render.
+let warmedUp = false
+export function warmUpServer() {
+  if (warmedUp) return
+  warmedUp = true
+  const healthUrl = API_BASE_URL.replace(/\/api\/v1\/?$/, '/api')
+  axios.get(healthUrl, { timeout: 45000 }).catch(() => {
+    // Abaikan error warm-up; panggilan utama tetap berjalan normal
+  })
+}
 
 export default apiClient
 export { SESSION_KEY }

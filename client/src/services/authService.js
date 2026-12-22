@@ -148,7 +148,6 @@ export async function createAccount({ name, username, password, role = ROLES.PEG
 export async function updateAccount(
   accountId,
   { name, username, role, shift, active },
-  currentUserId = null,
 ) {
   const cleanName = String(name ?? '').trim()
   const cleanUsername = String(username ?? '').trim().toLowerCase()
@@ -173,7 +172,7 @@ export async function updateAccount(
 }
 
 // PATCH /api/v1/users/:id/status
-export async function toggleAccountActive(accountId, active, currentUserId = null) {
+export async function toggleAccountActive(accountId, active) {
   const { data } = await apiClient.patch(`/users/${accountId}/status`, {
     isActive: Boolean(active),
   })

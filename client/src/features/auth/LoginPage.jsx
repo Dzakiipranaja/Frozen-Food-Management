@@ -195,6 +195,16 @@ export default function LoginPage() {
                 >
                   Masuk
                 </Button>
+
+                {form.loading && form.slowHint && (
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className="rounded-control bg-info-soft px-3 py-2 text-center text-xs font-medium text-info"
+                  >
+                    Server sedang menyiapkan koneksi awal (cold start), mohon tunggu sebentar...
+                  </p>
+                )}
               </form>
 
               <div className="mt-6 flex flex-col items-center gap-2 border-t border-line pt-5 text-center">
